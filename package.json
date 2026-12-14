@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-agent-docs",
+  "private": true,
+  "scripts": {
+    "validate:diagrams": "node scripts/validate_mermaid.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "mermaid": "12.4.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

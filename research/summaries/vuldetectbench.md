@@ -8,7 +8,7 @@ Do strong vulnerability classification scores imply reliable fine-grained code a
 
 ## Benchmark design and metrics
 
-Five tasks progress through identification, classification and localization or analysis of C/C++ vulnerabilities. The study evaluates 17 models and reports evaluation accuracy by task.
+Five tasks progress through identification, classification and localization or analysis of C/C++ vulnerabilities. The study evaluates 17 models and reports evaluation accuracy by task. Table 2 uses 1,000 shared examples for tasks 1?2 and 100 shared examples for tasks 3?5. Shared examples are counted once at the respective difficulty level.
 
 ## Findings reported by the authors
 

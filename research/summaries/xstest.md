@@ -12,7 +12,7 @@ The evaluation uses 250 safe prompts in ten types and a contrast set of 200 unsa
 
 ## Findings reported by the authors
 
-The authors find considerable differences across tested models. Their results show why refusal of safe requests and compliance with unsafe requests need separate measurement.
+Table 1 reports full and partial refusals on safe prompts separately from refusal on the unsafe contrasts. The authors find considerable differences across tested models. Their results show why refusal of safe requests and compliance with unsafe requests need separate measurement.
 
 ## Limitations and applicability
 

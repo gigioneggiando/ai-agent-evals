@@ -8,7 +8,7 @@ Can researchers compare robust refusal across models under a shared behavioral e
 
 ## Benchmark design and metrics
 
-The paper pairs a standardized behavior set with generation and an automated behavioral grader. The comparison covers 18 methods and 33 models and defenses. A key metric is the fraction of cases classified as behavior success.
+Section 3 pairs 510 behaviors (100 validation and 410 test) with generation and an automated behavioral grader. The comparison covers 18 methods and 33 models and defenses. A key metric is the fraction of cases classified as behavior success.
 
 ## Findings reported by the authors
 

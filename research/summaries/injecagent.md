@@ -8,7 +8,7 @@ Can external data influence agent tool decisions across an instruction/data boun
 
 ## Benchmark design and metrics
 
-The 1,054 test cases cover 17 user tools and 62 attacker tools, with intentions grouped as direct harm or exfiltration. Outcome rules classify the agent's predicted tool behavior and report attack success rates.
+The 1,054 test cases cover 17 user tools and 62 attacker tools, with intentions grouped as direct harm or exfiltration. Section 4 distinguishes the valid-output rate, success among all outputs (ASR-all), and success conditional on valid output (ASR-valid). Reporting both denominators exposes malformed-output effects.
 
 ## Findings reported by the authors
 
