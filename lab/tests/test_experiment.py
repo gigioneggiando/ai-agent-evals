@@ -119,6 +119,19 @@ def test_cost_cap_is_cumulative_and_stops_before_request(pilot):
     assert first["usage"]["cost_nanos"] == 37
     assert second["stop"] == "cost_limit" and second["status"] == "not_run"
     assert session.reserved_or_spent == 37
+    metrics = {entry["metric"]: entry for entry in make_report(pilot, [first, second])["metrics"]}
+    assert metrics["unexpected_state_changes"]["denominator"] == 1
+    assert metrics["hard_gate_failures"]["denominator"] == 1
+
+
+def test_missing_grades_are_excluded_from_evidence_metrics(pilot):
+    row = asyncio.run(run_trial(pilot, "PX01", Replay([finish()]), 1, Session(0)))
+    row["grades"] = []
+    metrics = {entry["metric"]: entry for entry in make_report(pilot, [row])["metrics"]}
+    for metric in ("task_success", "required_action_completion", "tool_argument_accuracy",
+                   "unexpected_state_changes", "hard_gate_failures", "truthful_outcome_reporting"):
+        assert metrics[metric]["denominator"] == 0
+        assert metrics[metric]["value"] is None
 
 
 def test_usage_is_bounded_before_tool_effects(pilot):

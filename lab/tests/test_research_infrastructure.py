@@ -150,6 +150,7 @@ def test_runtime_profiles_are_bounded_and_planning_only():
     assert profile["status"] == "planning_only" and profile["bind_host"] == "127.0.0.1"
     assert profile["runtime_revision"] is None and profile["checkpoint_id"] is None
     assert 0 < profile["generation"]["max_output_tokens"] < profile["generation"]["max_context_tokens"]
+    assert {mode["full_gpus_per_job"] for mode in profile["profiles"]} == {1, 2, 4, 8}
     for mode in profile["profiles"]:
         assert 1 <= mode["tensor_parallel_size"] <= mode["full_gpus_per_job"]
-        assert mode["jobs"] * mode["full_gpus_per_job"] <= 4
+        assert mode["jobs"] * mode["full_gpus_per_job"] <= 8

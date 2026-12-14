@@ -34,6 +34,20 @@
       "full_gpus_per_job": 2,
       "tensor_parallel_size": 2,
       "assignment": "entire-grid"
+    },
+    {
+      "id": "tensor-parallel-four",
+      "jobs": 1,
+      "full_gpus_per_job": 4,
+      "tensor_parallel_size": 4,
+      "assignment": "entire-grid"
+    },
+    {
+      "id": "tensor-parallel-eight",
+      "jobs": 1,
+      "full_gpus_per_job": 8,
+      "tensor_parallel_size": 8,
+      "assignment": "entire-grid"
     }
   ],
   "resume": {
