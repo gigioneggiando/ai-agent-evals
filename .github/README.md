@@ -7,3 +7,5 @@ Run the documentation validator locally with `python -m pip install -r requireme
 Action commit hashes were verified against the corresponding release tags on 2026-12-14. Dependabot proposes action and Python updates. The Mermaid CLI pin is maintained in the documentation workflow. Review upstream release notes, update references and run local and hosted validation before merging. Direct dependencies are pinned and transitive dependencies resolve through their published constraints.
 
 Workflows use a read-only token, disable checkout credential persistence and run on pushes to main and ordinary pull requests. Artifacts have a seven-day retention window. They contain synthetic data only.
+
+Hosted Mermaid rendering runs in the ephemeral Ubuntu runner with Chromium's sandbox disabled because user namespaces are restricted on that image. Checkout credentials are cleared and no secrets are passed to the renderer.

@@ -22,5 +22,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/mermaid" --no-audit --no-fund @mermaid-js/mermaid-cli@12.2.0
           mkdir -p "$RUNNER_TEMP/mermaid-output"
           cli="$RUNNER_TEMP/mermaid/node_modules/.bin/mmdc"
-          "$cli" -i README.md -o "$RUNNER_TEMP/mermaid-output/home.md"
-          "$cli" -i architecture/diagrams/README.md -o "$RUNNER_TEMP/mermaid-output/architecture.md"
+          # The hosted Ubuntu runner restricts Chromium user namespaces.
+          browser_config="$RUNNER_TEMP/mermaid-browser.json"
+          printf '%s\n' '{"args":["--no-sandbox"]}' > "$browser_config"
+          "$cli" -p "$browser_config" -i README.md -o "$RUNNER_TEMP/mermaid-output/home.md"
+          "$cli" -p "$browser_config" -i architecture/diagrams/README.md -o "$RUNNER_TEMP/mermaid-output/architecture.md"
