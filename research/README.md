@@ -1,5 +1,7 @@
 # Research library
 
+For the current research programme, study statuses and draft protocols, start with the [programme index](programme/README.md). This library supplies prior work and methodological context; it contains no newly collected model results.
+
 When can an AI agent be entrusted with the power to act, and what independent evidence supports that decision? This library covers published findings, benchmark designs and methodological proposals for that question. The language model, runtime controls, evaluator and human decision-maker are separate objects of study.
 
 Start with the [reading guide](reading-order.md), then read the [thematic synthesis](research-to-engineering.md). The [screening catalog](review/screening.md) links all 33 core cards and records publication status, primary versions and screening decisions. The [canonical bibliography](bibliography.bib) preserves the six original identifiers. The [search record](review/search-log.md) and [appraisal](review/quality-appraisal.md) explain the scope and limits of the review.
