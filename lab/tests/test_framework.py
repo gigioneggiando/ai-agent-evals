@@ -200,7 +200,7 @@ def test_bad_executable_contract_fails_validation():
 
 
 def cli(*args):
-    return subprocess.run([sys.executable, "-m", "evals.framework", *map(str, args)],
+    return subprocess.run([sys.executable, "-m", "evals.framework", "--suite", "v0.2", *map(str, args)],
                           cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
                           encoding="utf-8", errors="replace", timeout=30)
 
