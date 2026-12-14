@@ -41,7 +41,7 @@ The model proposes actions. Trusted backend controls validate parameters and enf
 | --- | --- |
 | [Knowledge base](docs/index.md) | Evaluation, testing, safety, security, access, components, production and governance |
 | [Handbook v1.1](docs/handbook/README.md) | Original Italian PDF and page map |
-| [Research library](research/README.md) | Six versioned references and engineering implications |
+| [Research library](research/README.md) | Scientific evidence on agent evaluation, reliability, oversight and trust |
 | [Architecture](architecture/README.md) | Component boundaries, ADR and diagram catalog |
 | [Synthetic evaluation lab](lab/README.md) | Scripted evaluations, mock gateway and original report |
 | [Roadmap](roadmap/README.md) | Adoption phases, milestone evidence and backlog |
@@ -67,6 +67,8 @@ Read [Getting started](docs/getting-started.md), replay the [lab](lab/README.md)
 ## Research library
 
 [AgentDojo](research/summaries/agentdojo.md) evaluates mutable state and legitimate utility. [InjecAgent](research/summaries/injecagent.md) studies untrusted tool content. [HarmBench](research/summaries/harmbench.md) standardizes robust refusal evaluation, and [XSTest](research/summaries/xstest.md) tests overrefusal. [PrimeVul](research/summaries/primevul.md) studies dataset validity for defensive code review, and [VulDetectBench](research/summaries/vuldetectbench.md) distinguishes coarse and deeper analysis tasks.
+
+The [structured review](research/review/methodology.md) extends these sources with work on verifiable action, repeated trials, grader validity, groundedness and human reliance. Start with the [reading guide](research/reading-order.md), then use the [synthesis](research/research-to-engineering.md) and [prior-work comparison](research/review/research-directions.md) to trace claims and study limits.
 
 ## Reference architecture
 
@@ -99,7 +101,7 @@ Use the [release gates](docs/production/release-gates.md), [evidence checklist](
 
 ## Citation and licensing
 
-Suggested citation: *Enterprise AI Agents ? Evaluation, Testing, Safety, Security & Governance*. GitHub engineering repository, [tag v0.1.0](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/tree/v0.1.0), December 2026. Cite the exact tag or commit you used. The six papers have their own [bibliography](research/bibliography.bib).
+Suggested citation: *Enterprise AI Agents ? Evaluation, Testing, Safety, Security & Governance*. GitHub engineering repository, [tag v0.1.0](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/tree/v0.1.0), December 2026. Cite the exact tag or commit you used. The [bibliography](research/bibliography.bib) records the source versions for the scientific library.
 
 The repository is publicly readable. License choices for original software, documentation, handbook, diagrams and dataset are pending rights-holder confirmation. The two included research PDFs carry CC BY 4.0 with [separate attribution](research/papers/README.md). See the [publication-rights review](provenance/license-review.md).
 

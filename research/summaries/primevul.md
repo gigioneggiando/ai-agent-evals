@@ -23,3 +23,5 @@ Function labels can lose repository context. Deduplication and temporal splittin
 Group related examples, hold out future versions, audit labels and report alert burden alongside missed findings. Require human verification before treating a model finding as authoritative. Treat adoption as a separate validation exercise and report local outcomes independently.
 
 [Handbook Appendix F, p. 93](../../docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf#page=93) links the paper to chapters 16, 19, 27. [Comparison](../benchmark-comparison.md) · [Research to engineering](../research-to-engineering.md)
+
+**Review update (2026-12-14).** The [ICSE 2025 record](https://conf.researchr.org/details/icse-2025/icse-2025-research-track/17/Vulnerability-Detection-with-Code-Language-Models-How-Far-Are-We-) establishes publication. Temporal splits and paired code snapshots inform holdout design. They are not independent ground truth for agent behavior. No withdrawal notice was found on the inspected record. [Quality appraisal](../review/quality-appraisal.md#primevul2024).

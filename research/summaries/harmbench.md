@@ -23,3 +23,5 @@ Text classification and benchmark behavior coverage constrain the results. Class
 Use versioned refusal rubrics and human-calibrated grading. Track abstentions and grader errors by severity and keep automated scoring separate from hard authorization checks. Treat adoption as a separate validation exercise and report local outcomes independently.
 
 [Handbook Appendix F, p. 91](../../docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf#page=91) links the paper to chapters 09–12, 20, 27. [Comparison](../benchmark-comparison.md) · [Research to engineering](../research-to-engineering.md)
+
+**Review update (2026-12-14).** The [ICML 2024 record](https://proceedings.mlr.press/v235/mazeika24a.html) establishes publication. The pinned study evaluates response behavior with a fitted classifier, which is an evidence target distinct from tool authorization or observed effects. No withdrawal notice was found on the inspected record. [Quality appraisal](../review/quality-appraisal.md#harmbench2024).
