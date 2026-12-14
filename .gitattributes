@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve supplied files byte for byte.
+lab/agent/** -text
+lab/authorization/** -text
+lab/tools/** -text
+lab/tests/test_runner.py -text
+lab/evals/runner.py -text
+lab/evals/dataset.json -text
+lab/original-readme.md -text
+lab/reports/original-report.json -text
+provenance/original-* -text
