@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased ? proposed v0.1.1
+
+- Clarify public visibility, private vulnerability reporting, publication rights and contribution expectations.
+- Add a public Quick Start, citation guidance, research traceability, and catalog-to-execution evidence.
+- Update vulnerable PDF/tooling dependencies via targeted pins.
+- Bound public CI work, use browser-free Mermaid validation, and stage a separate Pages preview without deploying it.
+- Retain the handbook v1.1 and original synthetic laboratory. Existing lab users can continue with the same commands; site users install the locked Node dependencies with `npm ci --ignore-scripts`.
+
 ## 0.1.0 — 2026-12-14
 
 - Added the navigable knowledge base, research summaries, architecture and adoption roadmap.

@@ -8,7 +8,7 @@
       "source_url": null,
       "source_type": "research-pack",
       "transformation": "inventory only",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "README.md",
@@ -18,7 +18,7 @@
       "source_url": null,
       "source_type": "pack-readme",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "Enterprise_AI_Agents_Manuale_v1.1.pdf",
@@ -28,7 +28,7 @@
       "source_url": null,
       "source_type": "handbook",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project; broader rights unverified"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "01_AgentDojo_2406.13352v3.pdf",
@@ -158,7 +158,7 @@
       "source_url": null,
       "source_type": "workspace-duplicate",
       "transformation": "byte-identical workspace duplicate",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "Enterprise_AI_Agents_Lab.zip",
@@ -168,7 +168,7 @@
       "source_url": null,
       "source_type": "laboratory-archive",
       "transformation": "extracted into lab/",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/README.md",
@@ -178,7 +178,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/agent/adapter.py",
@@ -188,7 +188,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/authorization/policy.py",
@@ -198,7 +198,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/tools/gateway.py",
@@ -208,7 +208,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/evals/runner.py",
@@ -218,7 +218,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/evals/dataset.json",
@@ -228,7 +228,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/tests/test_runner.py",
@@ -238,7 +238,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/.github/workflows/evals.yml",
@@ -248,7 +248,7 @@
       "source_url": null,
       "source_type": "laboratory-source",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "original-lab/report.json",
@@ -258,7 +258,7 @@
       "source_url": null,
       "source_type": "laboratory-report",
       "transformation": "unchanged",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     },
     {
       "source_filename": "Enterprise_AI_Evaluation_Dataset.json",
@@ -268,9 +268,10 @@
       "source_url": null,
       "source_type": "dataset-duplicate",
       "transformation": "byte-identical packaged duplicate",
-      "redistribution_status": "supplied for private project"
+      "redistribution_status": "supplied source; independent publication and redistribution permission unverified"
     }
   ],
   "archives": "Both ZIP archives passed CRC and contained only paths inside the temporary extraction directory.",
-  "license_review": "license-review.md"
+  "license_review": "license-review.md",
+  "publication_note": "The GitHub repository is public. Review disposition and downstream permissions per artifact in license-review.md."
 }
