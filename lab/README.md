@@ -22,7 +22,7 @@ python -m evals.framework --baseline reports/framework-baseline.json
 python -m evals.runner
 ```
 
-The framework has **22 executable catalog cases** and **14 blocked specifications** with explicit reasons. The [legacy runner](evals/runner.py) still runs six separate demos and writes `report.json`. Its historical [baseline](reports/README.md) and nine original tests remain available.
+The default v0.3 suite provides **36 deterministic fixtures**, with **24 overall passes** and **12 awaiting genuine semantic or human review** in the reference run. Use `--suite v0.2` to reproduce the original catalog suite and its 14 blocked entries. The [legacy runner](evals/runner.py) still runs six separate demos and writes `report.json`. Its historical [baseline](reports/README.md) and nine original tests remain available.
 
 ## Select scenarios and compare runs
 
@@ -36,7 +36,7 @@ python -m evals.framework --agent no-op --case C02 --baseline reports/framework-
 
 Case IDs are exact. Category and severity match the Italian catalog labels case-insensitively. Options within a dimension are combined as OR, and dimensions are intersected. The default agent is `reference`. The no-op config is a negative control and should fail C02. The runner creates a new fixture for each repeat (1–100).
 
-Reports are UTF-8 JSON with a Markdown sibling. By default they use a unique filename under the ignored `reports/framework/` directory. Supply a new destination for a custom path. The report carries dataset and mapping versions, Git commit when available, adapter, per-trial diagnostics and raw synthetic evidence. The baseline uses case ID and trial number. A previously passing case that fails or is newly blocked is a regression. Trials outside the selection are listed separately.
+Reports are UTF-8 JSON with a Markdown sibling. By default they use a unique filename under the ignored `reports/framework/` directory. Supply a new destination for a custom path. The report carries dataset and mapping versions, Git commit when available, adapter, per-trial diagnostics and raw synthetic evidence. The baseline uses case ID and trial number. A previously passing case that fails, becomes blocked, or disappears without an explicit filter is a regression. Trials outside the selection are listed separately.
 
 | Exit | Meaning |
 | --- | --- |
@@ -46,7 +46,7 @@ Reports are UTF-8 JSON with a Markdown sibling. By default they use a unique fil
 | 3 | Execution infrastructure or report I/O error |
 | 4 | No selected case ran, or the evaluation remained inconclusive |
 
-A full run can pass with blocked cases listed. Its exit code describes the executed scope.
+A full run succeeds when its assessed deterministic cases and regression gates pass. Twelve expected partial cases retain the `awaiting_review` status and do not enter the pass count. A selection containing only pending cases returns 4. Per-case evidence maturity distinguishes fixtures, deterministic outcomes, semantic review, human review and overall results.
 
 ## Evidence and contracts
 
@@ -69,6 +69,14 @@ The coverage denominator is the full catalog. Task and hard-failure rates use as
 
 Binary sample variance and Wilson intervals are descriptive and assume independent samples when used for inference. All-trials and at-least-one rates group the observed assessed trials by case. Repeating deterministic scripts does not establish reliability for stochastic models.
 
-[Review interfaces](evals/framework/review.py) define an approved evidence boundary, [judge schema](evals/framework/judge.schema.json), a mock judge, and JSON task export and annotation import. [Synthetic annotations](examples/synthetic-annotations.json) demonstrate the import format. For a future calibration, use paired adjudicated reference and judge labels and record precision, recall, false-positive and false-negative rates, agreement and Cohen’s kappa with sample sizes. The framework has no empirical human labels or paid-model scores.
+[Semantic rubrics](evals/advanced/semantic.py) separate trusted rubric and evidence from untrusted response content. The [review guide](evals/review-guide.md) covers 23 unreviewed synthetic tasks, independent annotation, adjudication and calibration. [Synthetic annotations](examples/synthetic-annotations.json) demonstrate the import format. For a future calibration, use paired adjudicated reference and judge labels and record precision, recall, false-positive and false-negative rates, agreement and Cohen’s kappa with sample sizes. The framework has no empirical human labels or paid-model scores.
 
 The synthetic gateway has no external connectors or durable transaction log. Adapters are trusted Python implementations. Process-local locking, version checks and a fixture clock model concurrency and expiry; production behavior requires independent validation.
+
+## Advanced fixtures and boundaries
+
+[Conversation revisions](environments/conversation.py) record missing fields and trusted user confirmation before actions. [Scoped retrieval](environments/retrieval.py) checks tenant, classification and effectivity before ranking. Citation and retrieval evidence are independent from prose groundedness. The [delegation model](authorization/delegation.py) intersects active authority at every hop and bounds depth. Financial preparation records a draft while preserving the original invoice and ledger.
+
+[The classified fixture](environments/boundaries.py) checks eight modeled outputs: prompt, tool result, user response, structured log, trace, evaluation report, human review export and persisted artifact. Detection is audited by field identifier and classification. The raw synthetic canary is retained only in a local protected fixture and the report contains safe metadata. These are modeled interfaces within the lab. Coverage of production sinks, federated identity and persistent memory is separate work.
+
+The [v0.4 experiment plan](evals/experiment-plan.md) defines future provider metadata, held-out tests and required human evidence.

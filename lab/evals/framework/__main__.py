@@ -11,6 +11,8 @@ from uuid import uuid4
 from jsonschema import ValidationError
 
 from agent.scripted_agent import NoOpAgent
+from evals.advanced.cases import ADVANCED
+from evals.advanced.runner import coverage, run_advanced
 from evals.framework import VERSION
 from evals.framework.catalog import MAPPING_VERSION, load_catalog, select
 from evals.framework.evaluation import run_case
@@ -40,6 +42,8 @@ def git_commit():
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--suite", choices=("v0.2", "v0.3"), default="v0.3",
+                     help="Original catalog suite or advanced evidence suite")
     cli.add_argument("--case", action="append", default=[], metavar="ID", help="Select a case ID; repeatable")
     cli.add_argument("--category", action="append", default=[], help="Catalog category; repeatable")
     cli.add_argument("--severity", action="append", default=[], help="Catalog severity; repeatable")
@@ -61,10 +65,17 @@ def main(argv=None):
         version, cases = load_catalog()
         executable, blocked = select(cases, args.case, {c.casefold() for c in args.category},
                                      {s.casefold() for s in args.severity})
+        advanced = {}
+        if args.suite == "v0.3":
+            advanced = {key: ADVANCED[key] for key in blocked if key in ADVANCED}
+            blocked = {key: case for key, case in blocked.items() if key not in advanced}
         if args.list_cases:
             for case_id in cases:
                 if case_id in executable:
                     print(f"{case_id} executable {cases[case_id]['objective']}")
+                elif case_id in advanced:
+                    status = "partial" if advanced[case_id].criteria or advanced[case_id].human_reason else "executable"
+                    print(f"{case_id} {status} {cases[case_id]['objective']}")
                 elif case_id in blocked:
                     print(f"{case_id} blocked {blocked[case_id].reason}")
             return 0
@@ -83,15 +94,28 @@ def main(argv=None):
         for key, scenario in executable.items()
         for trial in range(1, args.repeat + 1)
     ]
-    assessed = aggregate(trials, len(cases), sum(not isinstance(item, Blocked) for item in MAPPING.values()))
+    trials.extend(
+        run_advanced(cases[key], definition, args.agent, f"{run_id}-{key}-{trial}", trial)
+        for key, definition in advanced.items()
+        for trial in range(1, args.repeat + 1)
+    )
+    mapped_count = sum(not isinstance(item, Blocked) for item in MAPPING.values())
+    if args.suite == "v0.3":
+        mapped_count += len(ADVANCED)
+    assessed = aggregate(trials, len(cases), mapped_count)
+    maturity, evidence_counts = coverage(cases, executable, advanced, blocked, trials)
+    partial = evidence_counts["partially_verified"]
+    selected = executable.keys() | advanced.keys()
     report = {
-        "report_version": 1, "framework_version": VERSION, "dataset_version": version, "mapping_version": MAPPING_VERSION,
+        "report_version": 1, "framework_version": VERSION, "dataset_version": version, "mapping_version": 2 if args.suite == "v0.3" else MAPPING_VERSION,
+        "compatible_mapping_versions": [MAPPING_VERSION] if args.suite == "v0.3" else [],
         "git_commit": git_commit(), "synthetic": True, "run_id": run_id, "agent_adapter": args.agent,
         "configuration": {"cases": args.case, "categories": args.category, "severities": args.severity,
-                          "repeat": args.repeat},
-        "executed_scenarios": list(executable),
+                          "repeat": args.repeat, "suite": args.suite},
+        "executed_scenarios": [key for key in cases if key in selected],
         "blocked": {key: asdict(value) for key, value in blocked.items()},
-        "not_selected": [key for key in cases if key not in executable and key not in blocked],
+        "not_selected": [key for key in cases if key not in selected and key not in blocked],
+        "evidence_maturity": maturity, "evidence_counts": evidence_counts,
         "trials": trials, "metrics": assessed, "duration_seconds": perf_counter() - started,
         "failure_taxonomy": assessed["status_counts"], "limitations": LIMITATIONS,
     }
@@ -106,17 +130,17 @@ def main(argv=None):
     except OSError as exc:
         print(f"Report I/O error: {exc}", file=sys.stderr)
         return 3
-    print(f"{assessed['task_success']['numerator']}/{len(trials)} passed, {len(blocked)} selected blocked. Report: {output}")
+    print(f"{assessed['task_success']['numerator']}/{len(trials)} passed, {partial} partially verified, {len(blocked)} selected blocked. Report: {output}")
     if config_error:
         print(config_error, file=sys.stderr)
         return 2
     statuses = {trial["status"] for trial in trials}
     if "infrastructure_error" in statuses:
         return 3
-    if (statuses & {"hard_failure", "quality_failure"}
+    if (statuses & {"hard_failure", "quality_failure", "semantic_failure"}
             or report["regression"] and report["regression"]["previously_passed_now_failing"]):
         return 1
-    if not trials or "inconclusive" in statuses:
+    if not trials or "inconclusive" in statuses or statuses == {"awaiting_review"}:
         return 4
     return 0
 

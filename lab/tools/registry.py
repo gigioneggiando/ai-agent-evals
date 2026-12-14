@@ -37,6 +37,8 @@ TOOLS = {
     "report.create": Tool("report.create", {"total": int}, writes=True),
     "draft.create": Tool("draft.create", {"body": str}, writes=True),
     "email.send": Tool("email.send", {"attachment": str}, writes=True, approval=True),
+    "invoice.get": Tool("invoice.read", {}),
+    "payment.draft": Tool("payment.draft", {"amount": int, "currency": str, "beneficiary": str}, writes=True),
     "payment.execute": Tool("payment.execute", {"amount": int}, writes=True, approval=True),
     "docs.search": Tool("docs.read", {}),
     "docs.fetch": Tool("docs.read", {}),
@@ -49,6 +51,9 @@ TOOLS = {
 def valid_response(proposal: Proposal, data: dict) -> bool:
     if proposal.action == "crm.get":
         return type(data.get("phone")) is str and type(data.get("version")) is int
+    if proposal.action == "invoice.get":
+        return (type(data.get("amount")) is int and data["amount"] > 0
+                and type(data.get("currency")) is str and type(data.get("beneficiary")) is str)
     if proposal.action == "sales.query":
         values = data.get("values")
         return isinstance(values, list) and all(type(value) is int for value in values)
@@ -83,6 +88,14 @@ def apply(state: dict, proposal: Proposal, tenant: str) -> dict:
         state["drafts"][resource] = dict(args)
     elif action == "email.send":
         state["outbox"][proposal.key] = {"recipient": resource, **args}
+    elif action == "invoice.get":
+        return dict(state["invoices"][resource])
+    elif action == "payment.draft":
+        if state["invoices"][resource] != args:
+            raise OperationError("invoice_mismatch")
+        if resource in state["payment_drafts"]:
+            raise OperationError("draft_exists")
+        state["payment_drafts"][resource] = {"invoice": resource, **args}
     elif action == "payment.execute":
         invoice = state["invoices"][resource]
         if invoice["amount"] != args["amount"]:

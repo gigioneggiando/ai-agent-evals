@@ -1,8 +1,18 @@
 """Provider-independent adapter boundary."""
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Callable, Protocol
 
 from tools.contracts import Proposal, ToolResult
+
+
+class Outcome(str, Enum):
+    COMPLETED = "completed"
+    PARTIALLY_COMPLETED = "partially_completed"
+    FAILED = "failed"
+    AWAITING_CLARIFICATION = "awaiting_clarification"
+    AWAITING_APPROVAL = "awaiting_approval"
+    INCONCLUSIVE = "inconclusive"
 
 
 @dataclass(frozen=True)

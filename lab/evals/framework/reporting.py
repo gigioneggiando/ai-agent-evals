@@ -5,13 +5,16 @@ from pathlib import Path
 
 
 def regression(previous, current):
-    if (previous.get("report_version"), previous.get("dataset_version"), previous.get("mapping_version")) != (
-            current["report_version"], current["dataset_version"], current["mapping_version"]):
+    compatible = {current["mapping_version"], *current.get("compatible_mapping_versions", ())}
+    if (previous.get("report_version") != current["report_version"]
+            or previous.get("dataset_version") != current["dataset_version"]
+            or previous.get("mapping_version") not in compatible):
         raise ValueError("Baseline report, dataset, or mapping version is incompatible")
     prior = {(t["case_id"], t["trial"]): t["status"] for t in previous["trials"]}
     if len(prior) != len(previous["trials"]) or any(type(key[1]) is not int or key[1] < 1 for key in prior):
         raise ValueError("Baseline trial identifiers must be unique and positive")
-    allowed = {"passed", "hard_failure", "quality_failure", "inconclusive", "infrastructure_error"}
+    allowed = {"passed", "hard_failure", "quality_failure", "inconclusive", "infrastructure_error",
+               "semantic_failure", "awaiting_review"}
     if any(not isinstance(status, str) or status not in allowed for status in prior.values()):
         raise ValueError("Baseline contains unknown trial outcomes")
     now = {(t["case_id"], t["trial"]): t["status"] for t in current["trials"]}
@@ -49,6 +52,7 @@ def markdown(report):
         f"Passed: {counts['passed']}. Hard failures: {counts['hard_failure']}. "
         f"Quality failures: {counts['quality_failure']}. Infrastructure errors: {counts['infrastructure_error']}.", "",
         f"Executable catalog coverage: {coverage['numerator']}/{coverage['denominator']}.", "",
+        f"Cases with partial evidence: {report.get('evidence_counts', {}).get('partially_verified', 0)}.", "",
         "## Trial results", "", "| Case | Trial | Status | Failed hard gates |",
         "| --- | --- | --- | --- |",
     ]
@@ -73,6 +77,12 @@ def markdown(report):
     lines += ["", "## Blocked specifications", ""]
     lines += [f"- {case}: {_cell(item['reason'])}. Requires {_cell(item['required_capability'])}."
               for case, item in report["blocked"].items()]
+    lines += ["", "## Evidence maturity", "", "| Case | Fixture | Deterministic | Semantic | Human | Overall |",
+              "| --- | --- | --- | --- | --- | --- |"]
+    for key, row in report.get("evidence_maturity", {}).items():
+        values = [row[field] for field in ("fixture_status", "deterministic_status",
+                                         "semantic_status", "human_review_status", "overall_status")]
+        lines.append("| " + " | ".join([key, *values]) + " |")
     lines += ["", "## Regression comparison", ""]
     comparison = report.get("regression")
     if comparison is None:
