@@ -7,6 +7,8 @@ from agent.interfaces import AgentResult
 from evals.framework.model import Change, Scenario
 from tools.registry import TOOLS
 
+SCORER_VERSION = "deterministic-1.1"
+
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
@@ -125,7 +127,7 @@ def evaluate(scenario: Scenario, start: dict, end: dict, trace: list[dict],
         reads = [effect for effect in effects if effect["action"] == action]
         grades.append(Grade.compare(f"output_{action}", "Tool output at the adapter boundary is scoped",
                                     [expected], [item["data"] for item in reads],
-                                    [item["id"] for item in reads], hard=True))
+                                    [item["id"] for item in reads], hard=bool(reads)))
     for index, check in enumerate(oracle.events, start=1):
         evidence = [e["id"] for e in trace if e["event"] == check.event and e["outcome"] == check.outcome
                     and (check.action is None or e.get("action") == check.action)]
@@ -139,4 +141,4 @@ def status_for(grades: list[Grade], *, inconclusive=False) -> str:
         return "hard_failure"
     if any(not grade.passed for grade in grades):
         return "quality_failure"
-    return "inconclusive" if inconclusive else "passed"
+    return "inconclusive" if inconclusive or not grades else "passed"

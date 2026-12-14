@@ -18,6 +18,7 @@ namespaces = true
 [tool.setuptools.package-data]
 evals = ["*.json"]
 "evals.framework" = ["*.json"]
+"evals.experiment" = ["*.json", "*.html", "*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

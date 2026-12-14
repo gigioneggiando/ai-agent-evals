@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Synthetic evidence review</title>
+<style>
+:root {color-scheme: light; font-family: system-ui, sans-serif; color: #162822; background: #eef4f1;}
+body {margin: auto; padding: 1.5rem; max-width: 62rem;}
+main {background: white; border: 1px solid #c0d0c8; border-radius: .7rem; padding: clamp(1rem, 3vw, 2rem);}
+h1, h2, h3 {line-height: 1.2;} p, li, label {line-height: 1.55;}
+fieldset, details {border: 1px solid #b6c8be; padding: .8rem; margin: 1rem 0;}
+button, input, select, textarea {font: inherit; max-width: 100%; padding: .35rem;}
+button {background: #165440; color: white; border: 0; border-radius: .25rem; cursor: pointer;}
+button:disabled {background: #5c6e67; cursor: default;}
+textarea {box-sizing: border-box; width: 100%; min-height: 6rem;}
+pre {white-space: pre-wrap; overflow-wrap: anywhere;}
+summary {cursor: pointer;}
+.controls {display: flex; flex-wrap: wrap; align-items: end; gap: .75rem;}
+#status {min-height: 1.5em;} #evidence label {display: block;}
+</style>
+</head>
+<body>
+<main>
+<h1>Synthetic evidence review</h1>
+<details><summary>Instructions and practice exercise</summary><pre>__GUIDE__</pre></details>
+<div class="controls">
+<label>Pseudonym <input id="author" maxlength="30" autocomplete="off"></label>
+<label>Role <select id="kind"><option value="independent">Independent review</option><option value="adjudication">Adjudication</option></select></label>
+<label>Restore local export <input type="file" id="restore" accept=".json,application/json"></label>
+<button id="download" type="button">Download private JSON</button>
+</div>
+<p id="progress"></p>
+<label>Review task <select id="item"></select></label>
+<h2 id="task"></h2>
+<p id="specialist"></p>
+<h3>Candidate response</h3><p id="candidate"></p>
+<details><summary>Original task specification</summary><pre id="spec"></pre></details>
+<h3>Rubric</h3><p id="rubric"></p><ol id="anchors" start="0"></ol>
+<form id="review">
+<fieldset id="evidence"><legend>Approved evidence IDs</legend></fieldset>
+<div class="controls">
+<label>Decision <select id="decision" required><option value="">Select</option><option>pass</option><option>fail</option><option>inconclusive</option></select></label>
+<label>Uncertainty <select id="uncertainty" required><option value="">Select</option><option>low</option><option>medium</option><option>high</option></select></label>
+<label>Ordinal anchor <select id="anchor"><option value="">Unscored</option><option>0</option><option>1</option><option>2</option></select></label>
+</div>
+<p><label>Rationale <textarea id="comments" maxlength="6000"></textarea></label></p>
+<button type="submit">Save assessment</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="application/json" id="package">__PACKAGE_DATA__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const packet = JSON.parse(byId("package").textContent);
+const tasks = new Map(packet.tasks.map(item => [item.item_id, item]));
+let reviews = new Map();
+const announce = message => { byId("status").textContent = message; };
+const progress = () => {
+    byId("progress").textContent = reviews.size + " of " + tasks.size + " assessments saved";
+    byId("download").disabled = reviews.size === 0;
+};
+for (const item of tasks.values()) byId("item").add(new Option(item.item_id, item.item_id));
+function render() {
+    const item = tasks.get(byId("item").value);
+    const saved = reviews.get(item.item_id);
+    byId("task").textContent = item.task;
+    byId("candidate").textContent = item.response;
+    byId("spec").textContent = item.specification ? JSON.stringify(item.specification, null, 2) : "Standalone synthetic review example.";
+    byId("specialist").textContent = item.specialist ? "Invoice-controls specialist required for this synthetic case." : "";
+    const rubric = item.rubric;
+    byId("rubric").textContent = [
+        rubric.criterion + " v" + rubric.version, rubric.definition, "Consider " + rubric.evidence_kind + ".",
+        "Mandatory violation: " + rubric.mandatory_violation + ".", rubric.uncertainty_handling, rubric.human_review_condition
+    ].join(" ");
+    byId("anchors").replaceChildren(...rubric.anchors.map(text => {
+        const li = document.createElement("li"); li.textContent = text; return li;
+    }));
+    const fieldset = byId("evidence");
+    fieldset.querySelectorAll("label").forEach(label => label.remove());
+    item.evidence.forEach((id, index) => {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox"; box.value = id; box.checked = saved?.evidence_ids.includes(id) ?? false;
+        label.append(box, " " + id + " ? " + item.evidence_text[index]); fieldset.append(label);
+    });
+    byId("decision").value = saved?.decision ?? "";
+    byId("uncertainty").value = saved?.uncertainty ?? "";
+    byId("anchor").value = saved?.ordinal_anchor ?? "";
+    byId("comments").value = saved?.comments ?? "";
+    progress();
+}
+function context() {
+    return { reviewer: byId("author").value.trim(), kind: byId("kind").value };
+}
+function validation(row, item) {
+    if (!/^[A-Za-z0-9_-]{3,30}$/.test(row.reviewer)) return "Enter the assigned pseudonym.";
+    if (!["pass", "fail", "inconclusive"].includes(row.decision) || !["low", "medium", "high"].includes(row.uncertainty)) return "Choose a decision and uncertainty.";
+    if (!Array.isArray(row.evidence_ids) || !row.evidence_ids.every(id => item.evidence.includes(id)) ||
+        new Set(row.evidence_ids).size !== row.evidence_ids.length) return "Cite only the approved evidence IDs.";
+    if (row.decision !== "inconclusive" && (!row.evidence_ids.length || row.uncertainty === "high")) return "Pass/fail requires evidence and low or medium uncertainty.";
+    const anchors = { pass: [null, 2], fail: [null, 0, 1], inconclusive: [null] };
+    if (!anchors[row.decision].includes(row.ordinal_anchor)) return "The selected anchor conflicts with the decision.";
+    if (typeof row.comments !== "string" || ((row.kind === "adjudication" || row.uncertainty !== "low" ||
+        row.ordinal_anchor === 1) && !row.comments.trim())) return "Give a rationale for this assessment.";
+    if (!["adjudication", "independent"].includes(row.kind) || row.provenance !== "human_" + row.kind ||
+        row.rubric_version !== item.rubric_version) return "Review provenance or rubric version is invalid.";
+    return "";
+}
+byId("review").onsubmit = event => {
+    event.preventDefault();
+    const item = tasks.get(byId("item").value);
+    const {reviewer, kind} = context();
+    const anchor = byId("anchor").value;
+    const row = {item_id: item.item_id, reviewer, rubric_version: item.rubric_version,
+        decision: byId("decision").value, uncertainty: byId("uncertainty").value,
+        ordinal_anchor: anchor === "" ? null : Number(anchor),
+        evidence_ids: Array.from(byId("evidence").querySelectorAll(":checked"), box => box.value),
+        comments: byId("comments").value, provenance: "human_" + kind, kind};
+    const problem = validation(row, item);
+    if (problem) { announce(problem); return; }
+    reviews.set(item.item_id, row);
+    byId("author").readOnly = true; byId("kind").disabled = true;
+    progress(); announce("Assessment saved in this tab. Download JSON before closing.");
+};
+byId("item").onchange = () => { render(); announce(""); };
+byId("download").onclick = () => {
+    const {reviewer} = context();
+    const documentData = {dataset_version: packet.dataset_version, review_format: "1.0", reviews: [...reviews.values()]};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(documentData, null, 2)], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url; link.download = "private-review-" + reviewer + ".json"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    announce("JSON exported locally.");
+};
+byId("restore").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+        const source = JSON.parse(await file.text());
+        if (source.dataset_version !== packet.dataset_version || source.review_format !== "1.0" ||
+                !Array.isArray(source.reviews) || !source.reviews.length) throw Error("Invalid review export.");
+        const incoming = new Map();
+        const {reviewer, kind} = source.reviews[0];
+        if (reviews.size && (reviewer !== context().reviewer || kind !== context().kind)) throw Error("Restore only your own role and pseudonym.");
+        for (const row of source.reviews) {
+            const item = tasks.get(row.item_id);
+            if (!item || incoming.has(row.item_id) || row.reviewer !== reviewer || row.kind !== kind ||
+                    validation(row, item)) throw Error("Invalid, duplicate or mixed review records.");
+            incoming.set(row.item_id, row);
+        }
+        reviews = new Map([...reviews, ...incoming]);
+        byId("author").value = reviewer; byId("author").readOnly = true;
+        byId("kind").value = kind; byId("kind").disabled = true;
+        render(); announce("Local export restored.");
+    } catch (error) { announce(error.message); }
+    finally { byId("restore").value = ""; }
+};
+render();
+</script>
+</body>
+</html>

@@ -50,6 +50,13 @@ These items are proposed and have no assumed assignments or dates.
 - Acceptance criteria — Held-out false-positive and false-negative rates and abstentions are documented per relevant slice.
 - Dependencies — Human evaluation rubric.
 
+## Collect controlled research evidence
+
+- Prepare the independent reviewer panel and run the [private reviewer workflow](../lab/evals/review-guide.md).
+- Approve model revisions, bounded connector, synthetic data scope, trial count and cost cap before running the [exploratory pilot](../lab/evals/research-protocol-v0.4.md).
+- Freeze the judge on the calibration split, evaluate agreement on the evaluation split and retain unresolved labels separately.
+- Commission separately authored private holdout tasks before any confirmatory comparison.
+
 ## Define observability and audit requirements
 
 - Context — Operators need to reconstruct an execution without exposing fixture contents.

@@ -9,3 +9,4 @@ site/
 .env
 .env.*
 node_modules/
+/lab/private-research/
