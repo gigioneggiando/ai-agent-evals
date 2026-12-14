@@ -2,7 +2,7 @@
 
 **Evaluation, Testing, Safety, Security & Governance**
 
-[![Evaluation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/pyproject.toml)
+[![Evaluation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/README.md)
 
 ## Project overview
 

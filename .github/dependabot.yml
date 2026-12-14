@@ -4,11 +4,31 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions-non-major:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /lab
     schedule:
       interval: monthly
+    groups:
+      lab-non-major:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: monthly
+    groups:
+      documentation-non-major:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      diagram-tools-non-major:
+        patterns: ["*"]
+        update-types: [minor, patch]

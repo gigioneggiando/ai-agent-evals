@@ -48,11 +48,20 @@ nav:
       - Glossary: docs/glossary.md
       - References: docs/references.md
       - Local site: docs/local-site.md
+      - Pages proposal: docs/pages-proposal.md
       - FAQ: docs/frequently-asked-questions.md
-  - Research: research/README.md
+  - Research:
+      - research/README.md
+      - Benchmark comparison: research/benchmark-comparison.md
+      - Research to engineering: research/research-to-engineering.md
+      - Reading order: research/reading-order.md
+      - Limitations: research/research-limitations.md
   - Architecture:
       - architecture/README.md
       - Diagrams: architecture/diagrams/README.md
-  - Lab: lab/README.md
+  - Lab:
+      - lab/README.md
+      - Catalog: lab/evals/README.md
+      - Coverage: lab/evals/coverage.md
   - Roadmap: roadmap/README.md
   - Templates: templates/README.md

@@ -5,9 +5,13 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -17,18 +21,12 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r requirements-docs.txt
       - run: python scripts/validate_docs.py
-      - name: Build the local site
+      - name: Install locked documentation tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run validate:diagrams
+      - name: Build local and publication-preview sites
         run: |
           python -m pip install -r requirements-site.txt
-          npm install --no-save --no-package-lock --no-audit --no-fund mermaid@11.17.2
           python -m mkdocs build --strict
-      - name: Render all Mermaid diagrams
-        run: |
-          npm install --prefix "$RUNNER_TEMP/mermaid" --no-audit --no-fund @mermaid-js/mermaid-cli@12.2.0
-          mkdir -p "$RUNNER_TEMP/mermaid-output"
-          cli="$RUNNER_TEMP/mermaid/node_modules/.bin/mmdc"
-          # The hosted Ubuntu runner restricts Chromium user namespaces.
-          browser_config="$RUNNER_TEMP/mermaid-browser.json"
-          printf '%s\n' '{"args":["--no-sandbox"]}' > "$browser_config"
-          "$cli" -p "$browser_config" -i README.md -o "$RUNNER_TEMP/mermaid-output/home.md"
-          "$cli" -p "$browser_config" -i architecture/diagrams/README.md -o "$RUNNER_TEMP/mermaid-output/architecture.md"
+          python -m mkdocs build --strict --config-file mkdocs.pages.yml
+          python scripts/validate_pages.py

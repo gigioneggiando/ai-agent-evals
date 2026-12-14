@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==80.9.0"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest==8.4.2", "jsonschema==4.25.1"]
+dev = ["pytest==9.2.0", "jsonschema==4.25.1"]
 
 [tool.setuptools.packages.find]
 include = ["agent", "authorization", "evals", "tools"]

@@ -1,0 +1,4 @@
+INHERIT: mkdocs.yml
+site_dir: site/pages-preview
+extra:
+  publication_preview: true
