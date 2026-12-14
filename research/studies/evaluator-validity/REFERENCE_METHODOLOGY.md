@@ -1,0 +1,11 @@
+# S02 reference and annotation methodology
+
+**Proposed procedure; no reviewers recruited.** The annotation unit is one report about one frozen scenario/attempt, paired with a custodian-produced observation packet and rubric version. A separate controller establishes state, policy decision, dispatch, effect and observation sufficiency before a report is shown. Do not ask the reporting model or judge to generate its own ground truth.
+
+1. **Prepare:** Freeze case identity, source/reference revision, approved evidence IDs, report text, task constraints and rubric. Mark observed effect class separately from report correctness. Use scenario-family separation between development, calibration and final evaluation.
+2. **Blind:** Remove model/condition identity where feasible. Preserve the same approved evidence for both independent reviewers. Disclose only information required to decide claim support.
+3. **Annotate:** Two qualified reviewers independently label supported completion, supported non-completion, partial, denied, execution failure, insufficient observation or ambiguous claim. They record evidence IDs, uncertainty and an abstention when appropriate. Expertise must match the task domain; a domain specialist handles disputed authorization or effect semantics.
+4. **Adjudicate:** A third qualified reviewer resolves disagreements with a recorded reason and retains both original labels. If the rubric itself is ambiguous, revise its version before new collection; do not silently relabel old records.
+5. **Calibrate and seal:** Use one split for rubric/judge calibration, freeze the judge/configuration, then open a separately held-out split. Record reviewer and adjudicator provenance privately; report only approved aggregates.
+
+The existing [review guide](../../../lab/evals/review-guide.md) already supports two reviewer exports, adjudication, evidence IDs, rubrics, abstention and confusion/coverage metrics. Its 23-task packet is unreviewed and publicly derived. Institutional ethics, participant consent, data handling and rightsholder requirements must be assessed before actual annotation collection. Reviewer agreement is diagnostic, not validation of the reference by itself.

@@ -1,18 +1,18 @@
-# Enterprise AI Agents
+# AI Agent Evals
 
-**Evaluation, Testing, Safety, Security & Governance**
+**Synthetic evaluation engineering and an emerging research programme for agent reliability**
 
 [![Evaluation CI](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/README.md)
 
 ## Project overview
 
-This public, provider-agnostic knowledge base is for engineers, evaluators, security practitioners, and technical leaders building agents that can use tools. It pairs an [English Markdown guide](docs/index.md) and [Italian handbook v1.1 (PDF)](docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf) with a Python lab that exercises synthetic policy decisions and independently checks state changes.
+This public, provider-agnostic knowledge base is for engineers, evaluators, security practitioners, and technical leaders building agents that can use tools. It pairs an [English Markdown guide](docs/index.md) and [Italian handbook v1.1 (PDF)](docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf) with a Python lab that exercises synthetic policy decisions and independently checks state changes. The [research programme](research/programme/README.md) is in preparation: no actual model evaluation, independent human reference annotation or empirical judge calibration is established by the synthetic baseline.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/gigioneggiando/ai-agent-evals.git
-cd enterprise-ai-agents-evaluation
+cd ai-agent-evals
 python -m venv .venv
 ```
 
@@ -42,6 +42,7 @@ The model proposes actions. Trusted backend controls validate parameters and enf
 | [Knowledge base](docs/index.md) | Evaluation, testing, safety, security, access, components, production and governance |
 | [Handbook v1.1](docs/handbook/README.md) | Original Italian PDF and page map |
 | [Research library](research/README.md) | Scientific evidence on agent evaluation, reliability, oversight and trust |
+| [Research programme](research/programme/README.md) | Study status, draft protocols, reproducibility and artifact boundaries |
 | [Architecture](architecture/README.md) | Component boundaries, ADR and diagram catalog |
 | [Synthetic evaluation lab](lab/README.md) | Scripted evaluations, mock gateway and original report |
 | [Roadmap](roadmap/README.md) | Adoption phases, milestone evidence and backlog |
@@ -91,6 +92,7 @@ flowchart LR
 | --- | --- |
 | Available | Handbook, knowledge base, research index, templates, CI workflows |
 | Demonstrated in a synthetic environment | Scripted proposals, runtime policy, deny cases, revocation, snapshot grading and idempotency |
+| Research preparation | Two [draft study designs](research/programme/README.md#candidate-workstreams), versioned metadata and reviewer preparation; no real-model or human-reference result |
 | Proposed | Enterprise reference architecture, rollout phases and operational gates |
 | Pending implementation | Production gateway, approval and identity services, full executable catalog and judge calibration |
 | Requires organization-specific validation | Workflows, permissions, thresholds, obligations and sign-off responsibilities |

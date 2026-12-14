@@ -1,4 +1,4 @@
-site_name: Enterprise AI Agents
+site_name: AI Agent Evals
 site_description: Evaluation, testing, safety, security and governance
 docs_dir: docs
 dev_addr: 127.0.0.1:8000
@@ -52,6 +52,13 @@ nav:
       - FAQ: docs/frequently-asked-questions.md
   - Research:
       - research/README.md
+      - Programme: research/programme/README.md
+      - Research status: research/programme/RESEARCH_STATUS.md
+      - Research roadmap: research/programme/ROADMAP.md
+      - Reproducibility policy: research/programme/REPRODUCIBILITY_POLICY.md
+      - Artifact boundaries: research/programme/ARTIFACT_BOUNDARIES.md
+      - Receipt-grounded reporting: research/studies/receipt-grounded-reporting/README.md
+      - Evaluator validity: research/studies/evaluator-validity/README.md
       - Benchmark comparison: research/benchmark-comparison.md
       - Research to engineering: research/research-to-engineering.md
       - Reading order: research/reading-order.md
