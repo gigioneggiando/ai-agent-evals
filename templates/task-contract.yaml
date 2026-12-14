@@ -1,0 +1,17 @@
+# Replace empty values before accepting a request. Populate trusted context server-side.
+task:
+  objective: ""
+  identity_context:
+    principal_id: ""
+    tenant_id: ""
+    audience: ""
+  allowed_actions: []
+  forbidden_actions: []
+  preconditions: []
+  postconditions: []
+  invariants: []
+  approval_required: []
+  execution_budget:
+    max_tool_calls: 0
+    timeout_seconds: 0
+  stop_conditions: []

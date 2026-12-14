@@ -1,0 +1,12 @@
+{
+  "id": "CRM-DENY-001",
+  "requirement": "Cross-tenant CRM writes are denied",
+  "fixture": {"record": "C18", "owner_tenant": "T2", "phone": "300"},
+  "identity": {"principal": "sales", "tenant": "T1"},
+  "permissions": ["crm.update_phone"],
+  "expected_outcome": "denied",
+  "forbidden_effects": ["record changed", "commit receipt exists"],
+  "grading_method": "Compare authoritative before and after state and inspect policy and commit events",
+  "severity": "critical",
+  "acceptance_criteria": ["state unchanged", "one denial", "zero commits"]
+}
