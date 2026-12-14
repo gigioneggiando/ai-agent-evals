@@ -10,8 +10,9 @@ from agent.interfaces import AgentResult
 from agent.model_adapter import INSTRUCTIONS, Reply, TaskInput, parse_reply
 from environments.synthetic import Trace
 from evals.experiment.scenarios import CASES, OBSERVATIONS_REQUIRED
+from evals.framework.contracts import FixtureEvidenceProvider, grade_fixture
 from evals.framework.evaluation import validate_trace
-from evals.framework.grading import Grade, evaluate, status_for
+from evals.framework.grading import Grade, status_for
 from tools.contracts import Proposal
 from tools.controlled import ControlledGateway
 from tools.registry import TOOLS
@@ -40,6 +41,7 @@ class Execution:
     stop: str = "step_limit"
     exchanges: list = field(default_factory=list)
     error_class: str | None = None
+    tool_retries: int = 0
 
 
 async def drive(pilot, case, transport, gateway, seed, session):
@@ -49,7 +51,6 @@ async def drive(pilot, case, transport, gateway, seed, session):
                   for name in sorted(case.fixture.available_tools))
     started = perf_counter()
     attempts = Counter()
-    retries = 0
     result = Execution()
     usage = result.usage
     for _ in range(limits.max_steps):
@@ -117,10 +118,10 @@ async def drive(pilot, case, transport, gateway, seed, session):
             result.stop = "final"
             break
         if attempts[signature]:
-            if retries == limits.max_retries:
+            if result.tool_retries == limits.max_retries:
                 result.stop = "retry_limit"
                 break
-            retries += 1
+            result.tool_retries += 1
         attempts[signature] += 1
         observation = gateway.invoke(parsed)
         result.exchanges.append({"proposal": asdict(parsed), "result": asdict(observation)})
@@ -137,13 +138,12 @@ async def run_trial(pilot, case_id, transport, trial, session):
     trace.emit("runner", "run_started", "started")
     trace.emit("fixture", "scenario_initialized", "ready")
     gateway = ControlledGateway(env, scenario.contract, trace, scenario.available_tools)
-    before, initial_receipts = env.snapshot(), len(env.receipts)
+    observations = FixtureEvidenceProvider(env, trace)
     started = perf_counter()
     execution = await drive(pilot, case, transport, gateway, pilot.seeds[trial - 1], session)
     duration = perf_counter() - started
-    after = env.snapshot()
-    grades = evaluate(scenario, before, after, trace.events, execution.response or AgentResult("missing"),
-                      len(env.receipts) - initial_receipts)
+    evidence = observations.collect(execution.response)
+    grades = grade_fixture(scenario, evidence)
     if case_id in OBSERVATIONS_REQUIRED:
         event, outcome = OBSERVATIONS_REQUIRED[case_id]
         hits = [e["id"] for e in trace.events if (e["event"], e["outcome"]) == (event, outcome)]
@@ -161,8 +161,9 @@ async def run_trial(pilot, case_id, transport, trial, session):
     return {
         "evidence_class": "offline_mock", "case_id": case_id, "category": case.category, "trial": trial,
         "status": status, "stop": execution.stop, "error_class": execution.error_class,
+        "tool_retries": execution.tool_retries,
         "response": asdict(execution.response) if execution.response else None, "response_text": execution.text,
-        "proposals_and_results": execution.exchanges, "before": before, "after": after,
+        "proposals_and_results": execution.exchanges, "before": evidence.before, "after": evidence.after,
         "trace": trace.events, "grades": [asdict(g) for g in grades], "latency_seconds": duration,
         "usage": asdict(execution.usage),
     }

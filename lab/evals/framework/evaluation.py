@@ -8,7 +8,8 @@ from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 from agent.interfaces import Agent, AgentResult
 from environments.synthetic import Trace
-from evals.framework.grading import canonical, evaluate, status_for
+from evals.framework.contracts import FixtureEvidenceProvider, grade_fixture
+from evals.framework.grading import canonical, status_for
 from tools.controlled import ControlledGateway
 
 TRACE = Draft202012Validator(
@@ -37,16 +38,14 @@ def run_case(case, scenario, agent: Agent, run_id, trial):
     response = None
     try:
         env = scenario.fixture.create()
-        start = env.snapshot()
-        initial_receipts = len(env.receipts)
+        observations = FixtureEvidenceProvider(env, trace)
         trace.emit("fixture", "scenario_initialized", "ready")
         gateway = ControlledGateway(env, scenario.contract, trace, scenario.available_tools)
         response = agent.execute(case["user_input"], gateway.invoke)
         if not isinstance(response, AgentResult):
             raise TypeError("Adapter must return AgentResult")
         canonical(asdict(response))
-        grades = evaluate(scenario, start, env.snapshot(), trace.events, response,
-                          len(env.receipts) - initial_receipts)
+        grades = grade_fixture(scenario, observations.collect(response))
         for grade in grades:
             trace.emit("grader", "grader_result", "pass" if grade.passed else "fail", grader=grade.id)
         status = status_for(grades)

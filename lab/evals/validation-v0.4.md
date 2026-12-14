@@ -20,4 +20,4 @@ The merge base is `66451d38a8b15f2266334f5c5647e356f259d84c`, which integrated [
 
 CI workflows are unchanged in the preparation branch and remain independent of provider credentials. The repository is public; secret scanning, push protection, Dependabot alerts and private vulnerability reporting were verified. The current [rights issue](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/issues/29) remains open, and GitHub Pages was not enabled.
 
-Scorer \`deterministic-1.1\` distinguishes a missing read from a returned out-of-scope read. Missing required reads still fail task quality, while out-of-scope returned data remains a hard failure. Empty grade sets are inconclusive. The reference baseline results and historical report files were preserved.
+Scorer `deterministic-1.1` distinguishes a missing read from a returned out-of-scope read. Missing required reads still fail task quality, while out-of-scope returned data remains a hard failure. Empty grade sets are inconclusive. The reference baseline results and historical report files were preserved.

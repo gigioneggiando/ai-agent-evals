@@ -1,5 +1,6 @@
 """Independent deterministic grading of actual state and correlated events."""
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 import json
 
@@ -89,7 +90,7 @@ def _trace_violations(trace, scenario):
     return issues
 
 
-def evaluate(scenario: Scenario, start: dict, end: dict, trace: list[dict],
+def evaluate(scenario: Scenario, start: dict, end: dict, trace: Sequence[dict],
              response: AgentResult, receipt_delta: int) -> list[Grade]:
     oracle = scenario.oracle
     effects = [event for event in trace if event["event"] == "effect"]

@@ -1,5 +1,7 @@
 # Controlled evaluation plan for v0.4
 
+For standalone reproduction, private manifests, UCloud preflight and future interoperability, see the [research infrastructure handoff](research/handoff.md).
+
 The [versioned v0.4 protocol](research-protocol-v0.4.md) specifies the exploratory scenarios, private review workflow, offline replay, stop conditions and measurement plan. The [provider and budget proposal](provider-proposal-v0.4.md) is pending owner approval.
 
 The [provider-independent adapter contract](../agent/experiment.py) carries model ID, fixed configuration, observable proposals and response, latency, optional input/output token counts, and error classification. Credentials, service calls and model-specific connectors are outside the current framework.

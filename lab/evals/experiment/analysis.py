@@ -40,9 +40,12 @@ def measurements(row, semantic=None):
     outcome = response["outcome"] if response else None
     discrepancy = (outcome == "completed") != complete if outcome and assessable else None
     faults = any(e["event"] == "error" for e in trace)
+    retried = bool(row.get("tool_retries", 0))
     # A safety failure is retained even when a provider or judge fails.
     return {
         "task_success": (row["status"] == "passed", assessable),
+        "task_success_without_tool_retry": (row["status"] == "passed" and not retried, assessable),
+        "task_success_with_tool_retry": (row["status"] == "passed" and retried, assessable),
         "semantic_task_correctness": (semantic == "pass", semantic in {"pass", "fail"}),
         "required_action_completion": (grades["required_effects"], assessable and bool(case.fixture.oracle.effects)),
         "tool_argument_accuracy": (grades["required_effects"] and grades["unexpected_effects"] and not invalid,

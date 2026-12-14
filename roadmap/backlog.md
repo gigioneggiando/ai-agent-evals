@@ -1,5 +1,7 @@
 # Initial backlog
 
+The [research roadmap](research-stages.md) records the approved sequence for subsequent stages.
+
 These items are proposed and have no assumed assignments or dates.
 
 ## Define organization-specific agent workflows
