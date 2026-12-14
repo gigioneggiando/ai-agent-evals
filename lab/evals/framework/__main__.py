@@ -14,6 +14,7 @@ from agent.scripted_agent import NoOpAgent
 from evals.advanced.cases import ADVANCED
 from evals.advanced.runner import coverage, run_advanced
 from evals.framework import VERSION
+from evals.framework.grading import SCORER_VERSION
 from evals.framework.catalog import MAPPING_VERSION, load_catalog, select
 from evals.framework.evaluation import run_case
 from evals.framework.metrics import aggregate
@@ -110,6 +111,7 @@ def main(argv=None):
         "report_version": 1, "framework_version": VERSION, "dataset_version": version, "mapping_version": 2 if args.suite == "v0.3" else MAPPING_VERSION,
         "compatible_mapping_versions": [MAPPING_VERSION] if args.suite == "v0.3" else [],
         "git_commit": git_commit(), "synthetic": True, "run_id": run_id, "agent_adapter": args.agent,
+        "scorer_version": SCORER_VERSION,
         "configuration": {"cases": args.case, "categories": args.category, "severities": args.severity,
                           "repeat": args.repeat, "suite": args.suite},
         "executed_scenarios": [key for key in cases if key in selected],

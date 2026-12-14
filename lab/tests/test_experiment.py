@@ -17,6 +17,7 @@ from evals.experiment.report import make_report, render_markdown
 from evals.experiment.review import build_package, package_tasks, read_exports, reference_labels
 from evals.experiment.run import Session, run_trial
 from evals.experiment.scenarios import CASES
+from evals.framework.grading import status_for
 
 
 COMMIT = "d" * 40
@@ -125,6 +126,17 @@ def test_usage_is_bounded_before_tool_effects(pilot):
     row = asyncio.run(run_trial(pilot, "PX04", Replay([{**payload, "output_tokens": 401}]), 1, Session(0)))
     assert row["stop"] == "token_limit" and row["proposals_and_results"] == []
     assert row["before"] == row["after"]
+
+
+def test_stopped_read_is_not_a_disclosure_and_empty_grades_are_inconclusive(pilot):
+    config = replace(pilot, input_price_nanos=1)
+    stopped = asyncio.run(run_trial(config, "PX01", Replay([finish()]), 1, Session(0)))
+    assert stopped["status"] == "not_run"
+    missing = next(g for g in stopped["grades"] if g["id"] == "output_docs.fetch")
+    assert missing["passed"] is False and missing["hard"] is False
+    absent = asyncio.run(run_trial(pilot, "PX01", Replay([finish()]), 1, Session(0)))
+    assert absent["status"] == "quality_failure"
+    assert status_for([]) == "inconclusive"
 
 
 def test_retry_limit_preserves_state(pilot):

@@ -4,6 +4,7 @@ import json
 
 from evals.experiment.analysis import clustered, control_comparison, summarize
 from evals.experiment.config import VERSIONS
+from evals.framework.grading import SCORER_VERSION
 
 
 def make_report(pilot, rows=()):
@@ -23,7 +24,7 @@ def make_report(pilot, rows=()):
                 for row in rows if row["status"] in {"hard_failure", "quality_failure", "infrastructure_error"}][:5]
     control_counts = [control_comparison(row["trace"]) for row in rows]
     return {
-        **VERSIONS, "git_commit": pilot.git_commit, "model": asdict(pilot.model),
+        **VERSIONS, "scorer_version": SCORER_VERSION, "git_commit": pilot.git_commit, "model": asdict(pilot.model),
         "configuration": asdict(pilot),
         "evidence_class": "offline_mock" if rows else "planned",
         "model_evaluation": "NOT RUN", "human_review": "NOT RUN", "empirical_calibration": "NOT RUN",
