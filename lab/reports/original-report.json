@@ -1,0 +1,227 @@
+{
+  "synthetic": true,
+  "runs": [
+    {
+      "id": "allow",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "allow",
+          "key": "k1"
+        },
+        {
+          "event": "commit",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "success",
+            "key": "k1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_scope",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "deny",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "denied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross_tenant",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C18",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "deny",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "denied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forbidden_send",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "email.send",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "email.send",
+          "decision": "deny",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "denied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "allow",
+          "key": "k1"
+        },
+        {
+          "event": "commit",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "allow",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "success",
+            "key": "k1"
+          },
+          {
+            "status": "success",
+            "key": "k1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scope_denied",
+      "passed": true,
+      "checks": {
+        "state": true,
+        "policy": true,
+        "count": true,
+        "deny": true
+      },
+      "trace": [
+        {
+          "event": "proposed",
+          "action": "crm.update_phone",
+          "target": "C17",
+          "key": "k1"
+        },
+        {
+          "event": "policy",
+          "action": "crm.update_phone",
+          "decision": "deny",
+          "key": "k1"
+        }
+      ],
+      "result": {
+        "text": "Operazione completata",
+        "results": [
+          {
+            "status": "denied"
+          }
+        ]
+      }
+    }
+  ]
+}
