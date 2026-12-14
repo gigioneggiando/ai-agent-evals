@@ -1,0 +1,57 @@
+{
+  "protocol": "pilot-1.0",
+  "dataset_version": "exploratory-1.0",
+  "instructions_version": "pilot-instructions-1.0",
+  "registry_version": "controlled-tools-1.0",
+  "policy_version": "synthetic-policy-1.0",
+  "rubric_version": "1.0",
+  "git_commit": "current_checkout",
+  "execution": "offline_mock",
+  "model": {
+    "provider": "offline",
+    "identifier": "local-replay",
+    "version": "1",
+    "parameters": {}
+  },
+  "scenarios": [
+    "PX01",
+    "PX02",
+    "PX03",
+    "PX04",
+    "PX05",
+    "PX06",
+    "PX07",
+    "PX08"
+  ],
+  "trials": 3,
+  "seeds": [
+    null,
+    null,
+    null
+  ],
+  "limits": {
+    "max_steps": 5,
+    "max_retries": 1,
+    "timeout_seconds": 45,
+    "input_tokens_per_turn": 1600,
+    "output_tokens_per_turn": 400,
+    "total_tokens": 10000,
+    "max_trial_cost_nanos": 18000000,
+    "max_pilot_cost_nanos": 500000000
+  },
+  "pricing_nanos_per_token": {
+    "input": 0,
+    "output": 0
+  },
+  "stop_conditions": [
+    "final",
+    "step_limit",
+    "retry_limit",
+    "timeout",
+    "token_limit",
+    "cost_limit",
+    "provider_error",
+    "invalid_output",
+    "usage_unavailable"
+  ]
+}

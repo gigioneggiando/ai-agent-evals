@@ -28,7 +28,7 @@
       },
       "case_id": {
         "type": "string",
-        "pattern": "^[A-Z][0-9]{2}$"
+        "pattern": "^(?:[A-Z][0-9]{2}|PX0[1-8])$"
       },
       "sequence": {
         "type": "integer",

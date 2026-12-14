@@ -61,8 +61,11 @@ class Review:
 
 
 def import_reviews(path, candidates):
+    return parse_reviews(json.loads(Path(path).read_text(encoding="utf-8")), candidates)
+
+
+def parse_reviews(source, candidates):
     indexed = descriptors(candidates)
-    source = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(source, dict) or source.get("dataset_version") != DATASET_VERSION or (
             not isinstance(source.get("reviews"), list)):
         raise ValueError("Invalid review dataset version or records")

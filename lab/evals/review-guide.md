@@ -2,6 +2,24 @@
 
 The framework can export an **unreviewed** queue of 23 synthetic tasks. Candidate text and evidence are authored fixtures. Only actual reviewers can contribute reference judgments. Store completed review records privately. The default CI artifact contains no annotation records.
 
+## v0.4 private reviewer handoff
+
+Generate the booklet, quick-start, practice exercise, blank JSON template and standalone reviewer page locally. Provide each reviewer with that same folder through an approved private channel. Assign two pseudonyms to independent reviewers and a third to an adjudicator. The quick-start explains how to work offline, cite evidence IDs and handle abstentions and specialist review.
+
+```bash
+cd lab
+python -m evals.experiment package private-research/review-kit
+python -m evals.experiment validate-reviews private-research/reviewer-a.json private-research/reviewer-b.json
+```
+
+After independent results are collected, add the adjudicator's separate export to the validation command. Submit the same three files to `calibrate --reviews`. Browser exports use `review_format: 1.0`, `dataset_version: synthetic-candidates-1.0` and a `reviews` array. The optional `ordinal_anchor` can be `null` if unscored. Reviewer provenance is an attestation; the coordinator is responsible for authenticating independent human authorship and preserving both records.
+
+```bash
+python -m evals.experiment calibrate private-research/calibration.json --split calibration --reviews private-research/reviewer-a.json private-research/reviewer-b.json private-research/adjudicator.json --predictions private-research/judge-calibration.json
+```
+
+The prediction envelope contains `dataset_version`, `split`, `provenance` (`model_generated` or `offline_mock`), `judge` (`provider`, `model`, `version`, `configuration`) and `judgments` keyed by item ID. Each value follows the [validated semantic judgment contract](advanced/semantic.py). Configuration identifies the exact judge prompt/settings revision. Labels from another split are rejected as predictions. Run evaluation only after freezing the judge on calibration. The output shows overall and criterion-level confusion and agreement, review and prediction coverage, abstentions, and paired ordinal agreement. `offline_mock` evidence always leaves empirical calibration **NOT RUN**. Keep the report private until it is approved for release.
+
 ## Export and review
 
 ```bash
