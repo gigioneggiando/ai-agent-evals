@@ -2,6 +2,7 @@
 
 ## Unreleased ? proposed v0.1.1
 
+- Extend the lab to v0.3 with 14 new deterministic fixtures, classified output boundaries, scoped retrieval and delegation, semantic rubrics, blind review exchange and calibration utilities.
 - Add laboratory framework v0.2 with synthetic catalog fixtures, independent effect grading, authorization and recovery controls, structured traces, and a measured regression baseline.
 
 - Clarify public visibility, private vulnerability reporting, publication rights and contribution expectations.

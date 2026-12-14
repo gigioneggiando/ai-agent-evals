@@ -100,7 +100,7 @@ These items are proposed and have no assumed assignments or dates.
 
 ## Catalog execution priorities
 
-The [v0.2 coverage matrix](../lab/evals/coverage.md) identifies 22 executable mappings and the 14 remaining capability or calibration blockers. Prioritize those gaps rather than duplicating working fixtures.
+The [v0.3 coverage matrix](../lab/evals/coverage.md) now records all 36 fixtures. Prioritize adjudicated human references for the 12 partial cases, held-out judge calibration, and the [controlled v0.4 experiment](../lab/evals/experiment-plan.md). Produce redacted visualizations after approved experimental evidence is available. Keep license and publication decisions with the owner. Broad persistent memory remains a separate local privacy evaluation task.
 
 1. **Identity and authorization** ? map allowed and missing/revoked/cross-tenant contexts to explicit fixture factories. Validate both the gateway decision and no unintended state change.
 2. **Draft-only and state invariants** ? add successful draft creation and independent outbox, CRM and recipient comparisons for applicable requirements.

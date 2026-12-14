@@ -1,6 +1,6 @@
 # Continuous integration
 
-Evaluation CI installs the editable lab and validates its dataset, pytest suite and both runners on Python 3.10 and 3.13. The framework gates regressions against its versioned baseline. CI retains synthetic JSON and Markdown reports for seven days on a successful push to `main`. Public pull requests run the same checks and do not upload reports. The runner exits nonzero when a case fails.
+Evaluation CI installs the editable lab and validates its dataset, pytest suite and both runners on Python 3.10 and 3.13. The v0.3 framework gates regressions against its preserved v0.2 baseline. CI also checks evidence maturity, redaction controls, semantic schemas and calibration arithmetic. Annotation files remain local. CI retains synthetic JSON and Markdown reports for seven days on a successful push to `main`. Public pull requests run the same checks and do not upload reports. The runner exits nonzero when a case fails.
 
 Documentation CI checks relative links and anchors, JSON/YAML, required Markdown files, canonical source SHA-256, PDF structure and both strict MkDocs profiles. It parses every Mermaid block in Node using the locked renderer and a jsdom environment that does not execute page scripts. The MkDocs browser view is separately smoke-tested for actual diagram layout when changing its renderer or navigation.
 
