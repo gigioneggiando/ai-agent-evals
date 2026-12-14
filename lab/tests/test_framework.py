@@ -284,3 +284,16 @@ def test_regression_detects_blocked_previous_passes(tmp_path):
     assert report["regression"]["previously_passed_now_failing"] == [
         {"case_id": "C01", "trial": 1, "now": "blocked"},
     ]
+
+
+
+def test_regression_detects_disappearing_case_but_allows_explicit_filter():
+    from evals.framework.reporting import regression
+
+    envelope = {"report_version": 1, "dataset_version": "1.0", "mapping_version": 1}
+    baseline = {**envelope, "trials": [{"case_id": "P01", "trial": 1, "status": "passed"}]}
+    current = {**envelope, "trials": [], "blocked": {}}
+    assert regression(baseline, current)["previously_passed_now_failing"] == [
+        {"case_id": "P01", "trial": 1, "now": "missing"},
+    ]
+    assert regression(baseline, {**current, "not_selected": ["P01"]})["previously_passed_now_failing"] == []

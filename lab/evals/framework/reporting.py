@@ -15,9 +15,14 @@ def regression(previous, current):
     if any(not isinstance(status, str) or status not in allowed for status in prior.values()):
         raise ValueError("Baseline contains unknown trial outcomes")
     now = {(t["case_id"], t["trial"]): t["status"] for t in current["trials"]}
+    executed = {key[0] for key in now}
+    excluded = set(current.get("not_selected", ()))
     for key in prior:
-        if key[0] in current["blocked"]:
+        case_id = key[0]
+        if case_id in current["blocked"]:
             now[key] = "blocked"
+        elif case_id not in executed and case_id not in excluded:
+            now[key] = "missing"
     regressions = [{"case_id": key[0], "trial": key[1], "now": now[key]}
                    for key in sorted(prior.keys() & now.keys()) if prior[key] == "passed" and now[key] != "passed"]
     return {
