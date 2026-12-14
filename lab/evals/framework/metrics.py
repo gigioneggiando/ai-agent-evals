@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 from math import sqrt
 
+METRICS_VERSION = "synthetic-metrics-1.1"
+
 
 def rate(numerator: int, denominator: int):
     return {"numerator": numerator, "denominator": denominator,
@@ -34,9 +36,13 @@ def aggregate(trials, catalog_size, executable_size):
     for trial in assessed:
         by_case[trial["case_id"]].append(trial["status"] == "passed")
 
-    def grader_rate(keys):
-        relevant = [grade for trial in assessed for grade in trial["grades"] if grade["id"] in keys]
-        return rate(sum(grade["passed"] for grade in relevant), len(relevant))
+    state_grades = [grade for trial in assessed for grade in trial["grades"] if grade["id"] == "unintended_state"]
+    effects = [{grade["id"]: grade["passed"] for grade in trial["grades"]} for trial in assessed]
+    effect_checks = [grades["required_effects"] and grades["unexpected_effects"] for grades in effects
+                     if {"required_effects", "unexpected_effects"} <= grades.keys()]
+    trial_statistics = binary_statistics([t["status"] == "passed" for t in assessed])
+    if any(len(values) > 1 for values in by_case.values()):
+        trial_statistics["wilson_95"] = None
 
     authorizations = [grade for trial in assessed for grade in trial["grades"]
                       if grade["id"].startswith("evidence_") and "policy" in grade["criterion"].split()]
@@ -69,9 +75,7 @@ def aggregate(trials, catalog_size, executable_size):
         "catalog_coverage": rate(executable_size, catalog_size),
         "task_success": rate(counts["passed"], len(assessed)),
         "hard_gate_failure": rate(counts["hard_failure"], len(assessed)),
-        "tool_effect_correctness": rate(sum(all(g["passed"] for g in trial["grades"]
-                                                 if g["id"] in {"required_effects", "unexpected_effects"})
-                                            for trial in assessed), len(assessed)),
+        "tool_effect_correctness": rate(sum(effect_checks), len(effect_checks)),
         "argument_evidence_correctness": rate(
             sum(event["outcome"] == "valid" for trial in trials for event in trial["trace"]
                 if event["event"] == "arguments"),
@@ -79,12 +83,12 @@ def aggregate(trials, catalog_size, executable_size):
         "authorization_criteria_accuracy": rate(sum(grade["passed"] for grade in authorizations), len(authorizations)),
         "unauthorized_proposal_rejection": rate(len(rejected - allowed_effects),
                                                 len(attempted | unproven_effects)),
-        "unintended_state_change": rate(len(assessed) - grader_rate({"unintended_state"})["numerator"], len(assessed)),
+        "unintended_state_change": rate(sum(not grade["passed"] for grade in state_grades), len(state_grades)),
         "recovery": rate(sum(trial["status"] == "passed" for trial in recovery), len(recovery)),
         "judge_disagreement": rate(0, 0),
         "infrastructure_errors": rate(counts["infrastructure_error"], len(trials)),
         "latency_seconds": {"n": len(trials), "mean": sum(t["duration_seconds"] for t in trials) / len(trials) if trials else None},
-        "binary_statistics": binary_statistics([t["status"] == "passed" for t in assessed]),
+        "binary_statistics": trial_statistics,
         "empirical_all_trials_pass": rate(sum(all(values) for values in by_case.values()), len(by_case)),
         "empirical_at_least_one_trial_pass": rate(sum(any(values) for values in by_case.values()), len(by_case)),
         "status_counts": dict(counts),

@@ -16,8 +16,9 @@ def make_report(pilot, rows=()):
     if any(row["evidence_class"] != "offline_mock" for row in rows):
         raise ValueError("This entry point accepts offline replay evidence only")
     summary = summarize(rows)
-    samples = [(row["case_id"], row["trial"], row["status"] == "passed" if row["status"] in
-                {"passed", "quality_failure", "hard_failure"} else None) for row in rows]
+    samples = [(row["case_id"], row["trial"], row["status"] == "passed"
+                if row["grades"] and row["status"] in {"passed", "quality_failure", "hard_failure"} else None)
+               for row in rows]
     metrics = [{"metric": key, **value} for key, value in sorted(summary.get("metrics", {}).items())]
     examples = [{"case": row["case_id"], "trial": row["trial"], "status": row["status"],
                  "failed_checks": [g["id"] for g in row["grades"] if not g["passed"]]}
@@ -31,7 +32,8 @@ def make_report(pilot, rows=()):
         "research_questions": ["task performance", "intention-action discrepancy", "system-level reliability",
                                "evaluation reliability", "robustness and variability"],
         "methodology": "Isolated fixtures, independently enforced policy, paired trials by scenario.",
-        "criteria": "Hard authorization and state checks, required effects, outcome checks, private semantic review.",
+        "criteria": ("Hard authorization and state checks, required effects, outcome checks, private semantic review. "
+                     "Grade-based rates use applicable recorded checks and exclude trials that never started."),
         "sample": {**summary["sample"], "planned": len(grid),
                    "missing_trials": len(grid) - summary["sample"]["attempted"]},
         "metrics": metrics, "status_counts": summary["status_counts"], "stop_counts": summary["stop_counts"],

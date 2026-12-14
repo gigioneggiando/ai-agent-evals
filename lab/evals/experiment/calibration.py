@@ -59,6 +59,9 @@ def calibrate(reviews, anchors, prediction_file, split):
         refs = {key: reference[key] for key in keys & reference.keys()}
         preds = {key: predictions[key] for key in keys & predictions.keys()}
         result = calibration_summary(subset, refs, preds)
+        paired_cases = [index[key][0].case_id for key in refs if preds.get(key) is not None]
+        if len(set(paired_cases)) != len(paired_cases):
+            result["agreement_wilson_95"] = None
         pairs = [(scores[key], ordinal[key]) for key in refs.keys() & ordinal.keys() if scores[key] is not None]
         independent = [[r.decision for r in reviews if r.item_id == key and r.kind == "independent"] for key in keys]
         reviewed = [pair for pair in independent if len(pair) == 2]

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "status": "planning_only",
+  "runtime_candidate": "vllm",
+  "runtime_revision": null,
+  "approved_image_digest": null,
+  "bind_host": "127.0.0.1",
+  "checkpoint_id": null,
+  "lora_adapter_id": null,
+  "generation": {
+    "max_context_tokens": 4096,
+    "max_output_tokens": 400,
+    "max_concurrent_sequences": 1,
+    "request_timeout_seconds": 45
+  },
+  "profiles": [
+    {
+      "id": "single-full-b200",
+      "jobs": 1,
+      "full_gpus_per_job": 1,
+      "tensor_parallel_size": 1,
+      "assignment": "entire-grid"
+    },
+    {
+      "id": "independent-b200-jobs",
+      "jobs": 2,
+      "full_gpus_per_job": 1,
+      "tensor_parallel_size": 1,
+      "assignment": "disjoint-trial-ids"
+    },
+    {
+      "id": "tensor-parallel",
+      "jobs": 1,
+      "full_gpus_per_job": 2,
+      "tensor_parallel_size": 2,
+      "assignment": "entire-grid"
+    },
+    {
+      "id": "tensor-parallel-four",
+      "jobs": 1,
+      "full_gpus_per_job": 4,
+      "tensor_parallel_size": 4,
+      "assignment": "entire-grid"
+    },
+    {
+      "id": "tensor-parallel-eight",
+      "jobs": 1,
+      "full_gpus_per_job": 8,
+      "tensor_parallel_size": 8,
+      "assignment": "entire-grid"
+    }
+  ],
+  "resume": {
+    "key": "experiment_id + trial_id",
+    "append_attempts": true,
+    "retain_first_attempt": true,
+    "allow_restart_status": [
+      "interrupted"
+    ],
+    "deduplicate_terminal_trials": true
+  }
+}

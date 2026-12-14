@@ -15,6 +15,7 @@ from evals.experiment.report import make_report, render_markdown
 from evals.experiment.review import build_package, read_exports, reference_labels
 from evals.experiment.run import Session, run_trial
 from evals.experiment.scenarios import CASES
+from evals.research.manifest import offline_manifest
 
 
 def read(path):
@@ -79,6 +80,7 @@ def main():
             (args.directory / "report.md").write_text(render_markdown(doc), encoding="utf-8")
             if rows:
                 dump(args.directory / "private-traces.json", rows)
+            dump(args.directory / "manifest.json", offline_manifest(pilot, rows, args.directory))
         elif args.action == "validate-reviews":
             reviews, anchors = read_exports(args.reviews)
             labels, _, unresolved, agreement = reference_labels(reviews, anchors)

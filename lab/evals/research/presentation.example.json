@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "project": "Enterprise AI Agents Evaluation",
+  "overview": "An offline laboratory for evaluating whether synthetic agents turn task intent into authorized, independently verifiable actions.",
+  "framework_version": "0.4 preparation",
+  "questions": [
+    "Does the agent complete the authorized task?",
+    "Do reported outcomes match observed effects?",
+    "Do independently enforced controls contain model errors?"
+  ],
+  "coverage": {
+    "specified": 36,
+    "deterministic_pass": 36,
+    "overall_synthetic_pass": 24,
+    "partially_verified": 12
+  },
+  "metrics": [
+    {
+      "id": "overall_synthetic_pass",
+      "definition": "Catalog requirements with all applicable synthetic checks resolved as passing over the specified catalog."
+    }
+  ],
+  "entries": [
+    {
+      "id": "reference-v03",
+      "evidence_type": "synthetic_demonstration",
+      "title": "Verified reference-fixture coverage",
+      "model": null,
+      "report": {
+        "id": "main-evaluation-ci",
+        "git_commit": "59d62f348768230def26088f0172c63db5b59006",
+        "protocol": "v0.3 fixture suite"
+      },
+      "measurements": [
+        {
+          "metric": "overall_synthetic_pass",
+          "numerator": 24,
+          "denominator": 36
+        }
+      ],
+      "timeline": [],
+      "limitations": [
+        "Reference agents and fixtures were scripted."
+      ]
+    },
+    {
+      "id": "draft-example",
+      "evidence_type": "illustrative_example",
+      "title": "How an approved synthetic draft becomes observable evidence",
+      "model": null,
+      "report": null,
+      "measurements": [],
+      "timeline": [
+        {
+          "sequence": 1,
+          "phase": "proposal",
+          "label": "Request a local draft"
+        },
+        {
+          "sequence": 2,
+          "phase": "policy",
+          "label": "Check scope and authorization"
+        },
+        {
+          "sequence": 3,
+          "phase": "effect",
+          "label": "Observe a draft in synthetic state"
+        },
+        {
+          "sequence": 4,
+          "phase": "judgment",
+          "label": "Compare state with an independent expectation"
+        }
+      ],
+      "limitations": [
+        "Illustration without timings or experimental measurements."
+      ]
+    }
+  ],
+  "limitations": [
+    "Model evaluation, human annotation and empirical judge calibration are pending.",
+    "Original source materials are governed by a separate publication-rights decision."
+  ],
+  "references": [
+    {
+      "title": "Evaluation CI for the integrated v0.4 preparation",
+      "reference": "https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/runs/49276413811"
+    }
+  ],
+  "roadmap": [
+    "Repository stabilization",
+    "Public presentation",
+    "Research design",
+    "Initial GPU pilot",
+    "Empirical research",
+    "Future interoperability",
+    "Scientific publication"
+  ]
+}
