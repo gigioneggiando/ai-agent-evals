@@ -29,10 +29,14 @@ jobs:
       - run: python -m evals.validate
       - run: python -m pytest -q
       - run: python -m evals.runner
+      - run: python -m evals.framework --baseline reports/framework-baseline.json --output reports/framework/ci-run.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: synthetic-evaluation-python-${{ matrix.python }}
-          path: lab/report.json
+          path: |
+            lab/report.json
+            lab/reports/framework/ci-run.json
+            lab/reports/framework/ci-run.md
           if-no-files-found: warn
           retention-days: 7
