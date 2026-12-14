@@ -17,6 +17,11 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r requirements-docs.txt
       - run: python scripts/validate_docs.py
+      - name: Build the local site
+        run: |
+          python -m pip install -r requirements-site.txt
+          npm install --no-save --no-package-lock --no-audit --no-fund mermaid@11.17.2
+          python -m mkdocs build --strict
       - name: Render all Mermaid diagrams
         run: |
           npm install --prefix "$RUNNER_TEMP/mermaid" --no-audit --no-fund @mermaid-js/mermaid-cli@12.2.0

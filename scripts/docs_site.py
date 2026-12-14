@@ -18,7 +18,8 @@ def on_files(files, config):
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=ROOT, text=True, encoding="utf-8"
     )
-    site_files = Files([])
+    docs_dir = Path(config.docs_dir).resolve()
+    site_files = Files(f for f in files if Path(f.src_dir).resolve() != docs_dir)
     names = sorted(set(listed.split(chr(0))) - {""})
     for name in names:
         if name in PAGES or name.split("/", 1)[0] in SECTIONS and not Path(name).name.startswith("."):
