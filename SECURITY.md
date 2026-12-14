@@ -1,7 +1,7 @@
 # Security
 
-Report vulnerabilities privately through a maintainer-approved channel for this private project. If GitHub private vulnerability reporting is enabled, use the repository Security tab. Ask a project maintainer privately for a secure reporting channel if one is unavailable. Share impact, affected version, a minimal safe description and remediation evidence.
+Use [GitHub private vulnerability reporting](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/security/advisories/new) for credible vulnerabilities or sensitive exposures. Include the affected commit or version, impact, a minimal safe description and mitigation evidence. Keep credentials, private records and sensitive artifacts out of public issues, discussions, pull requests and workflow logs.
 
-Testing must be authorized and confined to isolated synthetic fixtures. Testing third-party or company systems without permission is prohibited. Keep credentials, personal information, internal configurations and detailed sensitive reproduction material out of Git history, issues, pull requests and CI artifacts. Store restricted research evidence in an approved access-controlled location.
+Use isolated synthetic fixtures for defensive tests. Obtain written authorization before testing any system beyond your own isolated environment. The public lab uses scripted proposals and mock tools. Store confidential evidence and organization-specific incident data in approved private systems.
 
-See [defensive testing](docs/security/security-testing.md) and the [license review](provenance/license-review.md).
+Use [Issues](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/issues) for ordinary reproducible bugs with synthetic data. See [defensive testing](docs/security/security-testing.md) and the [contribution guide](CONTRIBUTING.md).

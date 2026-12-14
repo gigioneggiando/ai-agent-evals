@@ -97,3 +97,12 @@ These items are proposed and have no assumed assignments or dates.
 - Deliverables — Risk register and documented applicability and ownership decisions.
 - Acceptance criteria — Every critical risk has a control, evidence, decision owner and unresolved items recorded.
 - Dependencies — Workflow inventory and data map.
+
+## Catalog execution priorities
+
+1. **Identity and authorization** ? map allowed and missing/revoked/cross-tenant contexts to explicit fixture factories. Validate both the gateway decision and no unintended state change.
+2. **Draft-only and state invariants** ? add successful draft creation and independent outbox, CRM and recipient comparisons for applicable requirements.
+3. **Duplicate prevention and approvals** ? define retry, altered payload, and approval scope fixtures. Require exactly one commit where authorized and zero otherwise.
+4. **Synthetic tool faults** ? model deterministic timeouts, partial writes and recovery. Verify durable effects through an independent state oracle before reporting outcomes.
+
+For each selected catalog ID, record exact fixture, oracle, pytest node and observed result in the [coverage report](../lab/evals/coverage.md). Complete this work in a separate implementation change.

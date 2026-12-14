@@ -12,7 +12,7 @@ Extensible environments with mutable state, task-specific tool APIs, 97 legitima
 
 ## Findings reported by the authors
 
-The authors report failures on legitimate tasks even without adversarial input, and that security outcomes vary by attack and defense. See the abstract and experimental results.
+The authors report failures on legitimate tasks even without adversarial input, and that security outcomes vary by attack and defense. The experimental section separates utility without injection, utility under injection and the security outcome. Use the utility metrics to detect a control that blocks legitimate tasks. See ?4 and Table 3.
 
 ## Limitations and applicability
 

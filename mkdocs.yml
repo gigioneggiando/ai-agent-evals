@@ -1,0 +1,67 @@
+site_name: Enterprise AI Agents
+site_description: Evaluation, testing, safety, security and governance
+docs_dir: docs
+dev_addr: 127.0.0.1:8000
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.indexes
+    - search.suggest
+plugins:
+  - search
+validation:
+  nav:
+    omitted_files: ignore
+hooks:
+  - scripts/docs_site.py
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower, percent_encode: false}}
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - assets/mermaid.min.js
+nav:
+  - Home: README.md
+  - Knowledge base:
+      - docs/index.md
+      - Getting started: docs/getting-started.md
+      - Handbook: docs/handbook/README.md
+      - Foundations: docs/foundations/README.md
+      - Evaluation: docs/evaluation/README.md
+      - Testing: docs/testing/README.md
+      - Safety: docs/safety/README.md
+      - Security: docs/security/README.md
+      - Access: docs/identity-and-access/README.md
+      - Components: docs/agent-components/README.md
+      - Production: docs/production/README.md
+      - Governance: docs/governance/README.md
+      - Case studies: docs/case-studies/README.md
+      - Tooling: docs/tooling/README.md
+      - Glossary: docs/glossary.md
+      - References: docs/references.md
+      - Local site: docs/local-site.md
+      - Pages proposal: docs/pages-proposal.md
+      - FAQ: docs/frequently-asked-questions.md
+  - Research:
+      - research/README.md
+      - Benchmark comparison: research/benchmark-comparison.md
+      - Research to engineering: research/research-to-engineering.md
+      - Reading order: research/reading-order.md
+      - Limitations: research/research-limitations.md
+  - Architecture:
+      - architecture/README.md
+      - Diagrams: architecture/diagrams/README.md
+  - Lab:
+      - lab/README.md
+      - Catalog: lab/evals/README.md
+      - Coverage: lab/evals/coverage.md
+  - Roadmap: roadmap/README.md
+  - Templates: templates/README.md

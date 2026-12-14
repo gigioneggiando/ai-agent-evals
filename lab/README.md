@@ -28,3 +28,5 @@ Dependency installation may access PyPI. The runtime uses scripted proposals, in
 | [Baseline replay](reports/baseline-report.json) | Fresh measured run with [metadata](reports/README.md) |
 
 The gateway is single-process. Durable state, concurrent idempotency, external identity, approval and audit services, and deployable integrations require independent implementation and validation. See the [original lab notes](original-readme.md) and [release gates](../docs/production/release-gates.md).
+
+The [case-level coverage report](evals/coverage.md) identifies every catalog requirement and its execution status.

@@ -1,9 +1,19 @@
 # Continuous integration
 
-The evaluation workflow installs the editable lab and runs dataset validation, pytest and the runner on Python 3.10 and 3.13. The runner exits nonzero on any failed demo and emits a synthetic JSON artifact. The documentation workflow checks relative links and anchors, JSON and YAML parsing, required Markdown files, canonical source SHA-256, PDF structure and Mermaid rendering.
+Evaluation CI installs the editable lab and validates its dataset, pytest suite and runner on Python 3.10 and 3.13. It retains a synthetic JSON report for seven days on a successful push to `main`. Public pull requests run the same checks and do not upload reports. The runner exits nonzero when a case fails.
 
-Run the documentation validator locally with `python -m pip install -r requirements-docs.txt` and `python scripts/validate_docs.py`. For Mermaid, install `@mermaid-js/mermaid-cli@12.2.0` with npm in a temporary directory and run `mmdc -i README.md -o <temp>/home.md` and `mmdc -i architecture/diagrams/README.md -o <temp>/architecture.md`. The output directory must exist.
+Documentation CI checks relative links and anchors, JSON/YAML, required Markdown files, canonical source SHA-256, PDF structure and both strict MkDocs profiles. It parses every Mermaid block in Node using the locked renderer and a jsdom environment that does not execute page scripts. The MkDocs browser view is separately smoke-tested for actual diagram layout when changing its renderer or navigation.
 
-Action commit hashes were verified against the corresponding release tags on 2026-12-14. Dependabot proposes action and Python updates. The Mermaid CLI pin is maintained in the documentation workflow. Review upstream release notes, update references and run local and hosted validation before merging. Direct dependencies are pinned and transitive dependencies resolve through their published constraints.
+```bash
+python -m pip install -r requirements-docs.txt -r requirements-site.txt
+npm ci --ignore-scripts
+python scripts/validate_docs.py
+npm run validate:diagrams
+python -m mkdocs build --strict
+python -m mkdocs build --strict --config-file mkdocs.pages.yml
+python scripts/validate_pages.py
+```
 
-Workflows use a read-only token, disable checkout credential persistence and run on pushes to main and ordinary pull requests. Artifacts have a seven-day retention window. They contain synthetic data only.
+Hosted jobs use ordinary pull-request events, read-only repository tokens, no persisted checkout credentials, no secrets, and ten-minute timeouts. New runs cancel obsolete runs of the same workflow and pull request or branch. Hosted validation uses Mermaid's parser in Node and requires no Chromium sandbox exception. GitHub-hosted job isolation bounds untrusted execution. A successful build validates output and syntax within its scope.
+
+Direct Python dependencies are pinned and transitive Python dependencies resolve through their published constraints. Node tooling uses `package-lock.json` and `npm ci --ignore-scripts`. Dependabot groups non-major updates by ecosystem, leaving major releases separate. Review the [dependency assessment](dependency-review.md), upstream notes and all affected workflow checks before any merge.

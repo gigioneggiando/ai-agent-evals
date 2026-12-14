@@ -2,11 +2,31 @@
 
 **Evaluation, Testing, Safety, Security & Governance**
 
-> Designing, testing and deploying reliable, secure and controllable AI systems in enterprise environments.
+[![Evaluation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/README.md)
 
 ## Project overview
 
-This provider-agnostic knowledge base connects engineering guidance, research evidence and a reproducible Python lab for teams building agents with access to enterprise data and tools.
+This public, provider-agnostic knowledge base is for engineers, evaluators, security practitioners, and technical leaders building agents that can use tools. It pairs an [English Markdown guide](docs/index.md) and [Italian handbook v1.1 (PDF)](docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf) with a Python lab that exercises synthetic policy decisions and independently checks state changes.
+
+## Quick start
+
+```bash
+git clone https://github.com/gigioneggiando/enterprise-ai-agents-evaluation.git
+cd enterprise-ai-agents-evaluation
+python -m venv .venv
+```
+
+Activate with `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell. If activation is unavailable, use `..\.venv\Scripts\python.exe` after changing into `lab/`.
+
+```bash
+cd lab
+python -m pip install -e ".[dev]"
+python -m evals.validate
+python -m pytest -q
+python -m evals.runner
+```
+
+The Python 3.10+ lab uses scripted proposals and synthetic fixtures. It has **36 catalog specifications**, **6 separate runnable demos**, and **9 original pytest tests**. See the [coverage report](lab/evals/coverage.md) and [baseline evidence](lab/reports/README.md).
 
 ## Core engineering principle
 
@@ -47,19 +67,6 @@ Read [Getting started](docs/getting-started.md), replay the [lab](lab/README.md)
 
 [AgentDojo](research/summaries/agentdojo.md) evaluates mutable state and legitimate utility. [InjecAgent](research/summaries/injecagent.md) studies untrusted tool content. [HarmBench](research/summaries/harmbench.md) standardizes robust refusal evaluation, and [XSTest](research/summaries/xstest.md) tests overrefusal. [PrimeVul](research/summaries/primevul.md) studies dataset validity for defensive code review, and [VulDetectBench](research/summaries/vuldetectbench.md) distinguishes coarse and deeper analysis tasks.
 
-## Hands-on evaluation lab
-
-Use Python 3.10+ and a virtual environment as described in the [lab guide](lab/README.md). From `lab/`:
-
-```bash
-python -m pip install -e ".[dev]"
-python -m evals.validate
-python -m pytest -q
-python -m evals.runner
-```
-
-The catalog contains 36 specifications. Six scripted demos execute separately, and the original pytest suite collects nine tests. See [measured baseline](lab/reports/README.md).
-
 ## Reference architecture
 
 ```mermaid
@@ -88,6 +95,12 @@ flowchart LR
 ## Production readiness and contribution
 
 Use the [release gates](docs/production/release-gates.md), [evidence checklist](templates/release-readiness-checklist.md) and [implementation roadmap](roadmap/implementation-roadmap.md). Propose enhancements via [Contributing](CONTRIBUTING.md) and handle sensitive reports per [Security](SECURITY.md).
+
+## Citation and licensing
+
+Suggested citation: *Enterprise AI Agents ? Evaluation, Testing, Safety, Security & Governance*. GitHub engineering repository, [tag v0.1.0](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/tree/v0.1.0), December 2026. Cite the exact tag or commit you used. The six papers have their own [bibliography](research/bibliography.bib).
+
+The repository is publicly readable. License choices for original software, documentation, handbook, diagrams and dataset are pending rights-holder confirmation. The two included research PDFs carry CC BY 4.0 with [separate attribution](research/papers/README.md). See the [publication-rights review](provenance/license-review.md).
 
 ## Limitations
 

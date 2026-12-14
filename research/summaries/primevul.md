@@ -8,7 +8,7 @@ How much do label noise, duplication, leakage and class balance distort vulnerab
 
 ## Benchmark design and metrics
 
-PrimeVul uses C/C++ function-level examples, refined labels, deduplication and a time-ordered split, with paired and imbalanced evaluation settings. The authors report F1 and a detection score based on false negatives at a controlled false-positive rate.
+PrimeVul uses C/C++ function-level examples, refined labels, deduplication and a time-ordered split, with paired and imbalanced evaluation settings. The corpus contains 6,968 vulnerable and 228,800 benign functions across 755 projects. The authors report F1 and a detection score based on false negatives at a 0.5% false-positive tolerance. See ??III?IV.
 
 ## Findings reported by the authors
 
