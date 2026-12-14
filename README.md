@@ -2,7 +2,7 @@
 
 **Evaluation, Testing, Safety, Security & Governance**
 
-[![Evaluation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/README.md)
+[![Evaluation CI](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/evaluation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/evaluation-ci.yml) [![Documentation CI](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/documentation-ci.yml/badge.svg?branch=main)](https://github.com/gigioneggiando/ai-agent-evals/actions/workflows/documentation-ci.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](lab/README.md)
 
 ## Project overview
 
@@ -11,7 +11,7 @@ This public, provider-agnostic knowledge base is for engineers, evaluators, secu
 ## Quick start
 
 ```bash
-git clone https://github.com/gigioneggiando/enterprise-ai-agents-evaluation.git
+git clone https://github.com/gigioneggiando/ai-agent-evals.git
 cd enterprise-ai-agents-evaluation
 python -m venv .venv
 ```
@@ -101,7 +101,7 @@ Use the [release gates](docs/production/release-gates.md), [evidence checklist](
 
 ## Citation and licensing
 
-Suggested citation: *Enterprise AI Agents ? Evaluation, Testing, Safety, Security & Governance*. GitHub engineering repository, [tag v0.1.0](https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/tree/v0.1.0), December 2026. Cite the exact tag or commit you used. The [bibliography](research/bibliography.bib) records the source versions for the scientific library.
+Suggested citation: *Enterprise AI Agents ? Evaluation, Testing, Safety, Security & Governance*. GitHub engineering repository, [tag v0.1.0](https://github.com/gigioneggiando/ai-agent-evals/tree/v0.1.0), December 2026. Cite the exact tag or commit you used. The [bibliography](research/bibliography.bib) records the source versions for the scientific library.
 
 The repository is publicly readable. License choices for original software, documentation, handbook, diagrams and dataset are pending rights-holder confirmation. The two included research PDFs carry CC BY 4.0 with [separate attribution](research/papers/README.md). See the [publication-rights review](provenance/license-review.md).
 

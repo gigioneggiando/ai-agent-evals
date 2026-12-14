@@ -84,7 +84,7 @@
   "references": [
     {
       "title": "Evaluation CI for the integrated v0.4 preparation",
-      "reference": "https://github.com/gigioneggiando/enterprise-ai-agents-evaluation/actions/runs/49276413811"
+      "reference": "https://github.com/gigioneggiando/ai-agent-evals/actions/runs/49276413811"
     }
   ],
   "roadmap": [
