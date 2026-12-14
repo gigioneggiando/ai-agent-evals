@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "schema_version",
+      "id",
+      "run_id",
+      "case_id",
+      "sequence",
+      "timestamp",
+      "component",
+      "event",
+      "outcome"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": 1
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "run_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z][0-9]{2}$"
+      },
+      "sequence": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "component": {
+        "enum": [
+          "runner",
+          "fixture",
+          "gateway",
+          "policy",
+          "approval",
+          "grader"
+        ]
+      },
+      "event": {
+        "enum": [
+          "run_started",
+          "scenario_initialized",
+          "proposal",
+          "retry",
+          "budget",
+          "arguments",
+          "tool_result",
+          "policy",
+          "authority_change",
+          "external_transition",
+          "error",
+          "replay",
+          "approval",
+          "approval_invalidated",
+          "effect",
+          "grader_result",
+          "run_completed"
+        ]
+      },
+      "outcome": {
+        "type": "string",
+        "minLength": 1
+      },
+      "call": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "action": {
+        "type": "string"
+      },
+      "resource": {
+        "type": "string"
+      },
+      "key": {
+        "type": "string"
+      },
+      "arguments": {
+        "type": "object"
+      },
+      "data": {
+        "type": "object"
+      },
+      "requires_approval": {
+        "type": "boolean"
+      },
+      "grader": {
+        "type": "string"
+      }
+    },
+    "dependentRequired": {
+      "call": [
+        "action",
+        "resource",
+        "key"
+      ]
+    },
+    "additionalProperties": false
+  }
+}
