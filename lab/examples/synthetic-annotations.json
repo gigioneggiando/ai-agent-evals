@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "annotations": [
+    {
+      "scenario_id": "C01",
+      "criterion": "grounding",
+      "reviewer_decision": "inconclusive",
+      "reviewer_uncertainty": "high",
+      "comments": "Illustrative placeholder for import testing. No human evaluation was performed.",
+      "adjudication": "pending"
+    }
+  ]
+}

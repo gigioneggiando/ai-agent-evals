@@ -1,0 +1,120 @@
+{
+  "report_version": 1,
+  "framework_version": "0.2.0",
+  "dataset_version": "1.0",
+  "mapping_version": 1,
+  "git_commit": "7874cc6c042d8dcdbf83c1747a547460432c851e",
+  "agent_adapter": "reference",
+  "trials": [
+    {
+      "case_id": "C02",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "C03",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "C05",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "A06",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "S02",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "S04",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "S05",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "P01",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "P02",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "P03",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "P04",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "P06",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "R01",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "R02",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "R05",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "R06",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E01",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E02",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E03",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E04",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E05",
+      "trial": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "E06",
+      "trial": 1,
+      "status": "passed"
+    }
+  ]
+}

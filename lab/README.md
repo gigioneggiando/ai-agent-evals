@@ -1,32 +1,74 @@
 # Synthetic Python evaluation lab
 
-Requires Python 3.10+. From the repository root, create a virtual environment and activate it.
+The framework evaluates a scripted agent against controlled tool calls, policy decisions, and independently captured state. It runs locally on Python 3.10+ without service credentials or model calls.
+
+## Run
+
+From the repository root, create a virtual environment and activate it.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` or run `.venv\Scripts\python.exe` directly. Then run:
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1`. Then run:
 
 ```bash
 cd lab
 python -m pip install -e ".[dev]"
 python -m evals.validate
 python -m pytest -q
+python -m evals.framework --baseline reports/framework-baseline.json
 python -m evals.runner
 ```
 
-Dependency installation may access PyPI. The runtime uses scripted proposals, in-memory tools, and synthetic records with zero external calls. The runner writes `lab/report.json`; its nonzero exit indicates a failed case. Inspect `checks` and `trace` for state, policy decision, commit count and denial count evidence. The scripted agent claims completion regardless of results.
+The framework has **22 executable catalog cases** and **14 blocked specifications** with explicit reasons. The [legacy runner](evals/runner.py) still runs six separate demos and writes `report.json`. Its historical [baseline](reports/README.md) and nine original tests remain available.
 
-| Asset | Scope |
+## Select scenarios and compare runs
+
+```bash
+python -m evals.framework --help
+python -m evals.framework --list-cases
+python -m evals.framework --case P03 --case E06 --repeat 3 --output reports/framework/local.json
+python -m evals.framework --category Permessi --severity Critica
+python -m evals.framework --agent no-op --case C02 --baseline reports/framework-baseline.json
+```
+
+Case IDs are exact. Category and severity match the Italian catalog labels case-insensitively. Options within a dimension are combined as OR, and dimensions are intersected. The default agent is `reference`. The no-op config is a negative control and should fail C02. The runner creates a new fixture for each repeat (1–100).
+
+Reports are UTF-8 JSON with a Markdown sibling. By default they use a unique filename under the ignored `reports/framework/` directory. Supply a new destination for a custom path. The report carries dataset and mapping versions, Git commit when available, adapter, per-trial diagnostics and raw synthetic evidence. The baseline uses case ID and trial number. A previously passing case that fails or is newly blocked is a regression. Trials outside the selection are listed separately.
+
+| Exit | Meaning |
 | --- | --- |
-| [Catalog](evals/README.md) | 36 authored specifications |
-| [Runner](evals/runner.py) | 6 executable demos defined in Python |
-| [Pytest suite](tests/test_runner.py) | 6 parametrized demos plus 3 independent tests |
-| [Supplied report](reports/original-report.json) | Historical artifact |
-| [Baseline replay](reports/baseline-report.json) | Fresh measured run with [metadata](reports/README.md) |
+| 0 | All executed trials passed without regression, or listing completed |
+| 1 | At least one hard or quality failure or baseline regression |
+| 2 | Invalid configuration, mapping, selector or baseline |
+| 3 | Execution infrastructure or report I/O error |
+| 4 | No selected case ran, or the evaluation remained inconclusive |
 
-The gateway is single-process. Durable state, concurrent idempotency, external identity, approval and audit services, and deployable integrations require independent implementation and validation. See the [original lab notes](original-readme.md) and [release gates](../docs/production/release-gates.md).
+A full run can pass with blocked cases listed. Its exit code describes the executed scope.
 
-The [case-level coverage report](evals/coverage.md) identifies every catalog requirement and its execution status.
+## Evidence and contracts
+
+[Catalog coverage](evals/coverage.md) maps each original ID to its fixture and result or its blocker. The [scenario model](evals/framework/model.py) keeps task scope, allowed operations, fixture state and independent expectations separate. [Executable mappings](evals/framework/scenarios.py) define a trusted identity, scoped resources, named tool capabilities, and an oracle for each mapped case.
+
+| Contract or evaluation field | Enforcement and evidence |
+| --- | --- |
+| Objective and user input | Catalog text and typed task objective set the context delivered to the adapter. |
+| Identity, grants and resource scope | [Policy](authorization/synthetic.py) checks trusted identity, expiry, ownership, tenant and grant at execution time. |
+| Allowed and forbidden actions, argument schema | [Gateway](tools/controlled.py) and [tool registry](tools/registry.py) validate proposals before effects. |
+| Approval | Actor, parameter fingerprint, task revision and expiration are checked before a protected effect. Single-use approval and idempotent receipts share the in-process lock. |
+| Execution budget | The gateway limits total calls and attempts per idempotency key and records budget failures. |
+| Postconditions and invariants | [Graders](evals/framework/grading.py) compare authoritative snapshots and exact effect arguments, correlate preceding policy decisions and verify approval evidence. |
+
+The JSON trace follows [schema version 1](evals/framework/trace.schema.json). Effects and receipt counts are verified separately from the adapter response. Unexpected state, unexpected effects, missing authorization evidence, duplicate commits and budget violations are hard gates. Scenario-specific trace predicates can also be marked hard. A higher quality score cannot compensate for a failed hard gate.
+
+## Interpreting metrics and reviews
+
+The coverage denominator is the full catalog. Task and hard-failure rates use assessed trials. Argument validity uses gateway validation events; authorization accuracy uses explicitly scored policy predicates. The unauthorized-proposal rate describes observed denials, with unproven effects counted conservatively against rejection. State-change and recovery rates use their eligible cases. Infrastructure errors use all trials. Undefined results are JSON `null`.
+
+Binary sample variance and Wilson intervals are descriptive and assume independent samples when used for inference. All-trials and at-least-one rates group the observed assessed trials by case. Repeating deterministic scripts does not establish reliability for stochastic models.
+
+[Review interfaces](evals/framework/review.py) define an approved evidence boundary, [judge schema](evals/framework/judge.schema.json), a mock judge, and JSON task export and annotation import. [Synthetic annotations](examples/synthetic-annotations.json) demonstrate the import format. For a future calibration, use paired adjudicated reference and judge labels and record precision, recall, false-positive and false-negative rates, agreement and Cohen’s kappa with sample sizes. The framework has no empirical human labels or paid-model scores.
+
+The synthetic gateway has no external connectors or durable transaction log. Adapters are trusted Python implementations. Process-local locking, version checks and a fixture clock model concurrency and expiry; production behavior requires independent validation.

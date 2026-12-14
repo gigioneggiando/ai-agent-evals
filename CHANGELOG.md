@@ -2,6 +2,8 @@
 
 ## Unreleased ? proposed v0.1.1
 
+- Add laboratory framework v0.2 with synthetic catalog fixtures, independent effect grading, authorization and recovery controls, structured traces, and a measured regression baseline.
+
 - Clarify public visibility, private vulnerability reporting, publication rights and contribution expectations.
 - Add a public Quick Start, citation guidance, research traceability, and catalog-to-execution evidence.
 - Update vulnerable PDF/tooling dependencies via targeted pins.

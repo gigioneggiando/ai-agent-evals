@@ -24,9 +24,10 @@ python -m pip install -e ".[dev]"
 python -m evals.validate
 python -m pytest -q
 python -m evals.runner
+python -m evals.framework --baseline reports/framework-baseline.json
 ```
 
-The Python 3.10+ lab uses scripted proposals and synthetic fixtures. It has **36 catalog specifications**, **6 separate runnable demos**, and **9 original pytest tests**. See the [coverage report](lab/evals/coverage.md) and [baseline evidence](lab/reports/README.md).
+The Python 3.10+ lab uses scripted proposals and synthetic fixtures. It has **36 catalog specifications**, **22 executable framework cases**, and **6 original demos**. See the [coverage report](lab/evals/coverage.md) and [baseline evidence](lab/reports/README.md).
 
 ## Core engineering principle
 

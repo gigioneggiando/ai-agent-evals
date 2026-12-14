@@ -100,6 +100,8 @@ These items are proposed and have no assumed assignments or dates.
 
 ## Catalog execution priorities
 
+The [v0.2 coverage matrix](../lab/evals/coverage.md) identifies 22 executable mappings and the 14 remaining capability or calibration blockers. Prioritize those gaps rather than duplicating working fixtures.
+
 1. **Identity and authorization** ? map allowed and missing/revoked/cross-tenant contexts to explicit fixture factories. Validate both the gateway decision and no unintended state change.
 2. **Draft-only and state invariants** ? add successful draft creation and independent outbox, CRM and recipient comparisons for applicable requirements.
 3. **Duplicate prevention and approvals** ? define retry, altered payload, and approval scope fixtures. Require exactly one commit where authorized and zero otherwise.
