@@ -1,0 +1,21 @@
+# Review methodology
+
+Search and access date **14 December 2026**. This is a structured, targeted scoping review. Its purposes are to map defensible claims to the laboratory and surface prior work that could make a future study redundant. It used one screener and extractor, no dual review, no registered protocol and no quantitative pooling. Work on contemporary agents was sought from approximately 2018 onward. Foundational human factors work had no lower date limit. [Search record](search-log.md)
+
+## Selection and extraction
+
+1. Start with the supplied 22 candidates and the six references already pinned in this repository. Use targeted scholarly web discovery and backward and forward citation checks to seek overlap and disconfirming results. Count records that received an explicit title-level decision. Search engine snippets, uncited title hits and aggregate index hit counts are outside this denominator.
+2. Keep directly relevant benchmarks, validation studies, methodological contributions and foundational concepts with accessible methods. Prefer proceedings or journal metadata for publication status, select a reproducible text version, and use one bibliography identifier across arXiv and venue versions. Record variant status and rights separately where they differ.
+3. Inspect the accessible methods, results and limits behind any claim. “Full text” means the relevant sections of an accessible paper were read, with appendices sampled as needed. This review did not reproduce studies, check every appendix or independently regenerate reported figures. “Metadata only” supports discovery or exclusion and supplies no quantitative evidence.
+4. Appraise construct, data and labeling, independent observation, comparison design, missingness and uncertainty, reproducibility and transferability. Ratings carry individual reasons. Conceptual work is assessed by clarity, distinctions and argument scope. Conflicts and support disclosures were treated as source metadata. No independent conflict investigation was performed.
+5. Check arXiv version histories and notices, proceedings or journal records where available, and Crossref metadata selectively for DOI and record relations. An absent notice in the consulted records is a bounded check. Later revisions and corrections can still appear. The explicit withdrawal of arXiv:2606.19544 excludes its findings from the library.
+
+## Counts and stopping rule
+
+The [screening register](screening.md) records 42 distinct works or reports, plus one explicit duplicate manifestation. There are 33 core works, including all six original pins, 28 with peer-reviewed journal or conference publication, four preprints and one workshop paper retained as early evidence. The core text for a peer-reviewed work can be a pinned arXiv counterpart. Six supplemental texts also received section-level reading, two supplemental leads received metadata-only screening, and one withdrawn record was excluded at the metadata stage. Total distinct works or reports with full-text sections reviewed: 39.
+
+The searches found each of the seven requested themes, direct predecessors on false success and error recovery, and a negative result on detector transfer. The bounded forward pass over seven seed families mostly added narrower, recent or loosely related work. Further searching was deferred once the review could show overlap and make a defensible decision about what remains open. This stopping rationale cannot establish publication priority, thematic saturation across all databases, or an absence of unpublished work.
+
+## Limits and rights
+
+Searches favor English-language records, accessible texts and the indexing exposed by the sources in the log. OpenAlex citation records can be duplicated or carry online-first metadata. Provider coverage and the pace of new agent benchmarks make the inventory time-dependent. Most experiments described here use simulated users, scripted worlds, curated tasks or proprietary snapshots. Dynamic, licensed or computational artifacts were not executed or reproduced. The review excludes any new redistribution of papers, benchmark data, figures or code. [Existing license review](../../provenance/license-review.md) · [Rights decisions](https://github.com/gigioneggiando/ai-agent-evals/issues/29)

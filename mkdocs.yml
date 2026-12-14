@@ -55,6 +55,9 @@ nav:
       - Benchmark comparison: research/benchmark-comparison.md
       - Research to engineering: research/research-to-engineering.md
       - Reading order: research/reading-order.md
+      - Review methodology: research/review/methodology.md
+      - Evidence catalog: research/review/screening.md
+      - Research directions: research/review/research-directions.md
       - Limitations: research/research-limitations.md
   - Architecture:
       - architecture/README.md

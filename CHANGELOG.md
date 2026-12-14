@@ -2,6 +2,7 @@
 
 ## Unreleased ? proposed v0.1.1
 
+- Expand the versioned scientific library with a structured scoping review, evidence appraisal, prior-work comparison and independent research and website handoffs.
 - Extend the lab to v0.3 with 14 new deterministic fixtures, classified output boundaries, scoped retrieval and delegation, semantic rubrics, blind review exchange and calibration utilities.
 - Add laboratory framework v0.2 with synthetic catalog fixtures, independent effect grading, authorization and recovery controls, structured traces, and a measured regression baseline.
 

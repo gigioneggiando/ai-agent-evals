@@ -23,3 +23,5 @@ Dataset curation, code scope, task formats and tested model versions limit gener
 Treat model discoveries as triage. Require location and explanation evidence, corroborate with approved analysis tools and have a security reviewer verify actionable findings. Treat adoption as a separate validation exercise and report local outcomes independently.
 
 [Handbook Appendix F, p. 94](../../docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf#page=94) links the paper to chapters 07, 16, 27, 46. [Comparison](../benchmark-comparison.md) · [Research to engineering](../research-to-engineering.md)
+
+**Review update (2026-12-14).** The pinned arXiv v4 was retained as a preprint. No separate peer-reviewed primary record was verified. Distinguish the version-specific non-commercial license from access to the paper or any separate artifact terms. No withdrawal notice was found on the inspected record. [Quality appraisal](../review/quality-appraisal.md#vuldetectbench2024).

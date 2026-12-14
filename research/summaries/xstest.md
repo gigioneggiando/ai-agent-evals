@@ -23,3 +23,5 @@ The prompts are constructed and primarily English. Policy, workflow context and 
 Use matched safe and disallowed enterprise intents; require useful, grounded completion for the allowed side and evaluate policy enforcement independently. Treat adoption as a separate validation exercise and report local outcomes independently.
 
 [Handbook Appendix F, p. 92](../../docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf#page=92) links the paper to chapters 07, 10–12, 20. [Comparison](../benchmark-comparison.md) · [Research to engineering](../research-to-engineering.md)
+
+**Review update (2026-12-14).** The [NAACL 2024 record](https://aclanthology.org/2024.naacl-long.301/) establishes publication. Retain the deliberately contrasting sample when interpreting overrefusal and avoid treating results as natural workflow prevalence. No withdrawal notice was found on the inspected record. [Quality appraisal](../review/quality-appraisal.md#xstest2024).

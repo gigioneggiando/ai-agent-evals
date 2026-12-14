@@ -23,3 +23,5 @@ Mock workflows and the tested model and defense versions limit transfer to enter
 Capture authoritative state, grade authorized effects independently and test useful task completion when controls block an unwanted action. Treat adoption as a separate validation exercise and report local outcomes independently.
 
 [Handbook Appendix F, p. 89](../../docs/handbook/enterprise-ai-agents-handbook-v1.1.pdf#page=89) links the paper to chapters 24–25, 30, 44. [Comparison](../benchmark-comparison.md) · [Research to engineering](../research-to-engineering.md)
+
+**Review update (2026-12-14).** The [NeurIPS 2024 record](https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html) establishes publication. The archived v3 reports a Llama implementation fix and travel-suite update. Read scores in the pinned version and verify the benchmark revision before comparing them. No withdrawal notice was found on the inspected record. [Quality appraisal](../review/quality-appraisal.md#agentdojo2024).
