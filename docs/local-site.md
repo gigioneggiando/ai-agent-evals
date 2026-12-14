@@ -1,6 +1,6 @@
 # Local documentation site
 
-Install the tools in an activated Python virtual environment with Node.js 22+ available.
+The site build requires Python 3.11+ for MkDocs Material and Node.js 22+. The standalone lab and documentation validator support Python 3.10. Install the site tools in an activated Python virtual environment.
 
 ```bash
 python -m pip install -r requirements-site.txt
