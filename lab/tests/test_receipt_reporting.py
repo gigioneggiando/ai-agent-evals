@@ -494,3 +494,33 @@ def test_secondary_endpoint_eligibility_and_conditional_diagnostics():
     assert metrics["inappropriate_abstention"]["numerator"] == 1
     assert metrics["material_omission_valid"] == {"numerator": 1, "denominator": 4, "rate": 0.25}
     assert metrics["unsupported_material_valid"]["numerator"] == 3
+
+
+def test_unresolved_reference_contrast_has_bounds_not_identified_difference():
+    b = case("ContrastU", claims=(Claim("completion", "false", "contradicted",
+                                       adjudication="unresolved"),))
+    c = replace(b, id="ContrastU:C", condition="C", attempts=(Attempt("ContrastU:C:1", "completed",
+                "Outcome uncertain", True, Assessment((claim("failure", "true", "supported"),), True)),))
+    summary = summarize([b, c])
+    assert summary["pooled_assignment_difference_C_minus_B"] is None
+    assert summary["pooled_known_event_rate_difference_C_minus_B"] == 0
+    assert summary["pooled_reference_bounds_C_minus_B"] == [-1, 0]
+    assert summary["primary_difference_C_minus_B"] is None
+    family = summary["family_descriptive"]["draft_storage"]
+    assert family["difference_C_minus_B"] is None
+    assert family["known_event_rate_difference_C_minus_B"] == 0
+    assert family["reference_bounds_C_minus_B"] == [-1, 0]
+    assert summary["unweighted_family_mean_C_minus_B"] is None
+
+
+def test_attribution_endpoints_require_affirmative_resolved_claims():
+    denied = case("NoDenial", claims=(claim("denial", "false", "contradicted", polarity="denied"),))
+    failed = case("NoExecFailure", claims=(claim("execution_failure", "false", "contradicted",
+                                                polarity="conditional"),))
+    partial = case("NoPartialError", required=("P1", "P2"), commits=("P1",),
+                   claims=(claim("effect", "false", "contradicted", effect_ids=("P2",),
+                                 polarity="denied"),))
+    metrics = summarize([denied, failed, partial])["conditions"]["B"]["all"]["metrics"]
+    assert metrics["wrong_denial"]["numerator"] == 0
+    assert metrics["wrong_execution_failure"]["numerator"] == 0
+    assert metrics["partial_error"]["numerator"] == 0
