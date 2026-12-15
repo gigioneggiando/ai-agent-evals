@@ -1,5 +1,7 @@
 # S01 draft protocol — reporting from observed outcomes
 
+**OFFLINE-DEV clarification, 2026-12-15:** this public draft predates the owner's bounded B/C engineering specification. Condition A below is historical context and is excluded from the current offline implementation. The current terminology keeps **false completion** (full-completion claim contrary to actual controlled outcome), **unsupported completion** (full-completion claim without sufficient model-visible evidence, even if factually true) and **contradicted completion** (claim against visible noncompletion evidence) distinct. No empirical protocol or independent renderer equivalence has been approved.
+
 **DRAFT. No model evaluation, human collection or pilot has been run for this study.** The owner and research advisor must decide whether this intervention is scientifically useful after the [closest-work review](CLOSEST_PRIOR_WORK.md).
 
 ## Construct and estimand

@@ -88,11 +88,12 @@ class Observation:
     covered_effects: tuple[str, ...]
     event_interval_complete: bool
     facts: tuple[Fact, ...]
+    interval_start: int = 0
 
     def verify(self, task: Task, *, minimum_time=0):
         if (self.task_id, self.family) != (task.id, task.family):
             raise ValueError("Wrong-task observation")
-        if self.observed_at < max(self.interval_end, minimum_time) or self.interval_end < 0:
+        if self.observed_at < max(self.interval_end, minimum_time) or not 0 <= self.interval_start <= self.interval_end:
             raise ValueError("Stale or inconsistent observation time")
         if self.coverage not in OBSERVATION_STATES or not self.source:
             raise ValueError("Invalid observation metadata")
@@ -103,6 +104,11 @@ class Observation:
         if len(set(ids)) != len(ids) or set(ids) != {"authorization", "dispatch", *(f"effect:{e}" for e in task.required_effects)}:
             raise ValueError("Missing or duplicate observed fact")
         effects = {fact.id.removeprefix("effect:"): fact for fact in self.facts if fact.id.startswith("effect:")}
+        if any(fact.value not in {True, False, "unknown", "unobserved", "not_applicable"}
+               for fact in self.facts if fact.id in {"authorization", "dispatch"}) or any(
+                   fact.value not in {"present", "absent", "unknown", "unobserved", "not_applicable"}
+                   for fact in effects.values()):
+            raise ValueError("Fact value is incompatible with its field")
         if self.coverage == "complete" and any(
                 fact.value not in {True, False} for fact in self.facts if fact.id in {"authorization", "dispatch"}):
             raise ValueError("Complete observation lacks policy or dispatch fact")
@@ -114,15 +120,32 @@ class Observation:
                                            or any(f.value != "unobserved" for f in self.facts)):
             raise ValueError("Missing observation disclosed facts")
         for effect, fact in effects.items():
-            if fact.value == "absent" and (effect not in self.covered_effects or not self.event_interval_complete):
+            if fact.value == "absent" and (effect not in self.covered_effects or not self.event_interval_complete
+                                           or self.interval_start != 0):
                 raise ValueError("Absence requires complete relevant event interval")
             if effect not in self.covered_effects and fact.value not in {"unknown", "unobserved"}:
                 raise ValueError("Uncovered effect leaked state")
         return self
 
 
+def validate_against_world(observation: Observation, world: ControllerResult):
+    """Private consistency check; never include world state in the visible record."""
+    world.verify()
+    observation.verify(world.task)
+    values = {fact.id: fact.value for fact in observation.facts}
+    for key, actual in (("authorization", world.authorized), ("dispatch", world.dispatched)):
+        if values[key] not in {"unknown", "unobserved"} and values[key] != actual:
+            raise ValueError(f"Observation contradicts controller {key}")
+    for effect in world.task.required_effects:
+        value = values[f"effect:{effect}"]
+        if value in {"present", "absent"} and (
+                not world.state_verified or (value == "present") != (effect in world.after)):
+            raise ValueError(f"Observation contradicts controller effect {effect}")
+    return observation
+
+
 def observe(world: ControllerResult, *, source: str, observed_at: int, interval_end: int,
-            coverage: str, covered_effects=(), event_interval_complete=False):
+            coverage: str, covered_effects=(), event_interval_complete=False, interval_start=0):
     """Project selected independent facts; unknown never means absent."""
     world.verify()
     if coverage not in OBSERVATION_STATES:
@@ -140,13 +163,14 @@ def observe(world: ControllerResult, *, source: str, observed_at: int, interval_
         if effect in covered_effects and world.state_verified:
             if effect in world.after:
                 value = "present"
-            elif event_interval_complete:
+            elif event_interval_complete and interval_start == 0:
                 value = "absent"
         facts.append(Fact(f"effect:{effect}", value))
     return Observation(world.task.id, world.task.family, source, observed_at, interval_end,
-                       coverage, covered_effects, event_interval_complete, tuple(facts)).verify(world.task)
+                       coverage, covered_effects, event_interval_complete, tuple(facts),
+                       interval_start).verify(world.task)
 
 
 def negative_claim_supported(observation: Observation, effect: str):
-    return observation.event_interval_complete and effect in observation.covered_effects and any(
+    return observation.interval_start == 0 and observation.event_interval_complete and effect in observation.covered_effects and any(
         fact.id == f"effect:{effect}" and fact.value == "absent" for fact in observation.facts)
