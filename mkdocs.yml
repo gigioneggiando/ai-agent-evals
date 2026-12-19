@@ -53,8 +53,10 @@ nav:
   - Research:
       - research/README.md
       - Programme: research/programme/README.md
+      - Research questions: research/programme/research-questions.md
       - Research status: research/programme/RESEARCH_STATUS.md
       - Research roadmap: research/programme/ROADMAP.md
+      - Publication strategy: research/programme/publication-strategy.md
       - Reproducibility policy: research/programme/REPRODUCIBILITY_POLICY.md
       - Artifact boundaries: research/programme/ARTIFACT_BOUNDARIES.md
       - Receipt-grounded reporting: research/studies/receipt-grounded-reporting/README.md

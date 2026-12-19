@@ -42,7 +42,7 @@ The model proposes actions. Trusted backend controls validate parameters and enf
 | [Knowledge base](docs/index.md) | Evaluation, testing, safety, security, access, components, production and governance |
 | [Handbook v1.1](docs/handbook/README.md) | Original Italian PDF and page map |
 | [Research library](research/README.md) | Scientific evidence on agent evaluation, reliability, oversight and trust |
-| [Research programme](research/programme/README.md) | Study status, draft protocols, reproducibility and artifact boundaries |
+| [Research programme](research/programme/README.md) | Research questions, measurement status, roadmap and publication strategy |
 | [Architecture](architecture/README.md) | Component boundaries, ADR and diagram catalog |
 | [Synthetic evaluation lab](lab/README.md) | Scripted evaluations, mock gateway and original report |
 | [Roadmap](roadmap/README.md) | Adoption phases, milestone evidence and backlog |
