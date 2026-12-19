@@ -1,17 +1,15 @@
 # Research programme roadmap
 
-This roadmap concerns future research milestones, not the existing [enterprise implementation roadmap](../../roadmap/implementation-roadmap.md).
+**19 December 2026 planning revision.** The immediate prerequisite is the owner/advisor decision on the bounded research question and qualification plan. Empirical gates G1?G8 remain open. Dates are internal checkpoints except where the [venue tracker](venue-tracker.json) cites a CFP.
 
-| Stage | Required output | Decision gate |
-|---|---|---|
-| E0 Preserve baseline | Exact source revision, existing synthetic report and unchanged public contracts | G0: baseline understood |
-| E1 Organize programme | This index, status, study dossiers and artifact policy | Navigation check, not scientific approval |
-| E2 Define measurement | Outcome classes, report claim rubric, estimand and denominator | G1: selected question |
-| E3 Review nearest work | Search record and explicit overlap/distinction | G1/G2: justified question and draft protocol |
-| E4 Prepare references | Independently authored cases or measured state, blind labels and adjudication plan | G2/G3: approved protocol and rights |
-| E5 Build minimum study path | Only study-specific fixture/adapter code needed by approved protocol | G4: engineering and measurement ready |
-| E6 Pilot | Limited approved benign collection, measured variance, cost, failure and reviewer burden | G5: continuation justified |
-| E7 Confirmatory study | Frozen conditions and complete attempt ledger, including missing and interrupted trials | G6: collection complete |
-| E8 Analyze and communicate | Uncertainty, sensitivity analysis, bounded conclusions and rights review | G7/G8: scientific and publication approval |
+| Work package | Output and dependency | Decision |
+| --- | --- | --- |
+| WP0 ? Baseline and roadmap | Pin engineering and evidence status, canonical questions, reproduction policy and venue strategy. December 19?31. | Documentation validation and private/public review. |
+| WP1 ? Question and prior art | Compare closest protocols and artifacts, agree estimand, contribution and intended scope in early January. | G1?G3. Select bounded S01, replication/extension, narrowing or stop. Decide institutional and rights scope separately. |
+| WP2 ? Measurement | In parallel where permitted, assess B/C equivalence, independent Layer 1 and two blank Pass 1 reviews. Freeze those before controlled factual review and adjudication. Resolve or bound material ambiguity and version rubric decisions. | Q1 can justify considering feasibility. G4 needs actual measurement evidence. Q2 feasibility and Q3 confirmatory readiness have separate decisions. |
+| WP3 ? Compute readiness | Review runtime support, storage, queue rules, rights, model/tokenizer revisions, private checkpoint and adapter metadata, fit and exact future configuration. Reuse the read-only preflight and inventory. | One fitting GPU or partition first. The model, site allocation, policy and actual memory remain pending. A dummy-input smoke test requires separate authorization. [UCloud guide](../../lab/evals/research/ucloud-guide.md) ? [SDU products](https://docs.cloud.sdu.dk/guide/resources-products.html) |
+| WP4 ? Feasibility | Around January 15 reassess readiness. If separately approved, use one frozen model and one insert-only controller family. Four clusters ? two scenarios ? two arms ? two repeats gives 32 first-report opportunities and 16 matched pairs. Randomize paired arm order, reset sessions and log delivery, reference, coverage, uncertainty, time, workload and every retry. | G5. Predeclare acceptable delivery, reference resolution and workload ceilings. Stop for wrong input, invalid reference, leakage, rights breach or resource overrun. At January 24 assess whether an honest workshop report is ready. |
+| WP5 ? Main study | February onward after feasibility and advisor review. Independently author distinct controller families, freeze a held-out split and scenario mixture, plan precision using clustering and pilot variance, expand only where needed. Predeclare paraphrases, receipt serialization variants, missingness and sensitivity. | G6?G7. Proceed, revise, narrow, reproduce or stop. Multiple repeats within a scenario cannot substitute for independent mechanics. |
+| WP6 ? Writing and release | Late February checkpoint for ASE, mid-April for ECAI and any official NeurIPS call. Choose one suitable archival route. Review attribution, ethics, anonymization, AI disclosure and reproducibility. | G8. If the evidence is immature or reference invalid, defer, revise or report a bounded engineering artifact where authorized. |
 
-Independent systems may develop concurrently. They enter a study only through a frozen condition identifier and approved artifact boundary. A study may stop at any gate if labels, rights, novelty or operational feasibility are insufficient. No GPU stage is authorized by this roadmap.
+Planning envelope from the draft pilot is 24 GB device memory, 30 GB storage and two wall-clock hours. Verify later against the selected runtime and actual allocation. Scale beyond one device only for demonstrated fit or throughput and approved scientific need. The pilot estimates feasibility and burden. Confirmatory inference requires independent scenario sampling, appropriate uncertainty, stable guardrails and rights-cleared results. [Research questions](research-questions.md) ? [Publication strategy](publication-strategy.md)

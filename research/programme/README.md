@@ -1,6 +1,6 @@
 # Research programme
 
-**Status: engineering foundation established; empirical research in preparation.** This public laboratory studies a bounded question: how do model behavior, controlled execution, observed effects, agent reports and evaluation judgments contribute to an agent system's measured reliability? A passing synthetic fixture verifies an implementation contract; it does not estimate model reliability. No real-model comparison, independent human reference collection or empirical judge calibration has been completed in the pinned v0.3 baseline. See the [single status table](RESEARCH_STATUS.md) and [lab handoff](../../lab/evals/research/handoff.md).
+**19 December 2026. Engineering foundation established. Measurement qualification in progress.** The programme studies how independently observed outcomes support agent reports and how evaluators assess those reports. An AI-assisted development annotation reviewed by a person informs rubric work. Independent reference collection, empirical comparison and evaluator calibration remain pending. See [research status](RESEARCH_STATUS.md).
 
 ## Objects of study
 
@@ -14,10 +14,10 @@ The [synthetic framework](../../lab/evals/framework/contracts.py) already keeps 
 
 ## Candidate workstreams
 
-- [S01: Receipt-grounded reporting](../studies/receipt-grounded-reporting/README.md) asks whether the presentation of independently observed outcomes changes report accuracy while the underlying outcome is fixed. The proposed three-arm design distinguishes ordinary tool response, information-matched outcome text and a structured receipt. The protocol is a draft.
+- [S01 receipt-grounded reporting](../studies/receipt-grounded-reporting/README.md) compares matched natural-language prose and structured receipts under fixed outcomes. The older conventional-response baseline is contextual. The protocol is a draft.
 - [S02: Evaluator validity](../studies/evaluator-validity/README.md) asks whether the mechanisms used to judge those reports agree with independently established outcomes and qualified human interpretation. It may become a validation component of S01 rather than a separate publication.
 
-These are candidates. The owner and research advisor must choose the question and approve the protocol. [Closest-work comparison](../studies/receipt-grounded-reporting/CLOSEST_PRIOR_WORK.md) includes direct precedents and unresolved novelty.
+See the [research questions](research-questions.md) for estimands and nearest work, the [roadmap](ROADMAP.md) for decisions and milestones, and the [publication strategy](publication-strategy.md) for evidence requirements and verified CFPs.
 
 ## Study lifecycle
 
